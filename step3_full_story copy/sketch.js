@@ -26,7 +26,7 @@ function preload() {
 // Each consequences array lists destinations in key order: [1], then [2].
 // The page blocks below repeat this pattern; the short notes describe their routes.
   let tempI = 0;
-  pageTexts[tempI] = 'The Night of the Paper Kites';
+  pageTexts[tempI] = 'The frog story';
   choicesTexts[tempI] = 'To begin, press 1';
   consequences[tempI] = [1];
 
