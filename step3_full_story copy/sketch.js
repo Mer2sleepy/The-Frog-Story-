@@ -74,9 +74,9 @@ function preload() {
   // Let the kites dream (1 → 6), or continue to ribbons (2 → 7).
   tempI = 5;
   pageTexts[tempI] =
-    'Their rest was blank and still. The truth is these little travelers seldom dream.';
+    'You went out to find to find a docotr. 10 days after..... your sister became a TREE!!!!!';
   choicesTexts[tempI] =
-    "If you'd rather they did dream, press [1];\nif not, press [2];\nTo go back, press [b]";
+    "Game over, press [1];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kite_02.jpg');
   consequences[tempI] = [6, 7];
 
@@ -114,9 +114,9 @@ function preload() {
   // Simplify the description (1 → 5), or approve and finish (2 → 21).
   tempI = 9;
   pageTexts[tempI] =
-    'They had silver thread along their seams and a secret stitched beneath: a map of winds no sailor had ever seen.';
+    'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
   choicesTexts[tempI] =
-    'If you’d prefer fewer embellishments, press [1];\nif you approve the silver thread, press [2];\nTo go back, press [b]';
+    'Start your adventure, press [1];\ngoing back home, press [2];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/lighthouse_01.jpg');
   consequences[tempI] = [5, 21];
 
