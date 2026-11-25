@@ -66,7 +66,7 @@ function preload() {
   pageTexts[tempI] =
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
-    "go to attic, press [1];\nfind a doctor, press [2];\nTo go back, press [b]";
+    "go to Attic, press [1];\nfind a Doctor, press [2];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kites_01.jpg');
   consequences[tempI] = [9, 5];
 
