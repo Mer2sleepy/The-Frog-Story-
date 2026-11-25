@@ -19,7 +19,7 @@ let previousPageIndex = 0;
 
 function preload() {
   // ********************
-  // "The Night of the Paper Kites"
+  // "The Frog Story""
   // ********************
 
 // tempI groups the assignments for one scene under a single index.
