@@ -34,9 +34,9 @@ function preload() {
   // Choose kites (1 → 4), or offer lighthouse keepers (2 → 2).
   tempI = 1;
   pageTexts[tempI] =
-    'Would you like to hear the tale of moonlit paper kites?';
+    'The story begins with the frog baker living in deep wood is walking back from after work.    ';
   choicesTexts[tempI] =
-    'If so, press [1];\nif not, press [2];\nTo go back, press [b]';
+    'Go home , press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/kite_03.jpg');
   consequences[tempI] = [4, 2];
 
