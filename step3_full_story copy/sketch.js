@@ -66,7 +66,7 @@ function preload() {
   pageTexts[tempI] =
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
-    "go to Attic, press [1];\nfind a Doctor, press [2];\nTo go back, press [b]";
+    "find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kites_01.jpg');
   consequences[tempI] = [9, 5];
 
@@ -74,9 +74,9 @@ function preload() {
   // Let the kites dream (1 → 6), or continue to ribbons (2 → 7).
   tempI = 5;
   pageTexts[tempI] =
-    'You went out to find to find a doctor. 10 days after..... your sister became a TREE!!!!!';
+    'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister';
   choicesTexts[tempI] =
-    "Game over, press [1];\nTo go back, press [b]";
+    "Start your adventure, press [1];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kite_02.jpg');
   consequences[tempI] = [6, 7];
 
@@ -111,12 +111,12 @@ function preload() {
   consequences[tempI] = [7, 10];
 
   // page 9
-  // Simplify the description (1 → 11), or approve and finish (2 → 21).
+  // Simplify the description (1 → 5), or approve and finish (2 → 21).
   tempI = 9;
   pageTexts[tempI] =
-    'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
+    'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!!!! ';
   choicesTexts[tempI] =
-    'Start your adventure, press [1];\ngoing back home, press [2];\nTo go back, press [b]';
+    'You lose, press [2];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/lighthouse_01.jpg');
   consequences[tempI] = [5, 21];
 
@@ -225,7 +225,7 @@ function preload() {
   // page 21
   // Alternative ending: key 1 also returns to page 1.
   tempI = 21;
-  pageTexts[tempI] = 'In this case too, the tale is finished. Ended!';
+  pageTexts[tempI] = 'your sister died and became tree forever. Ended!';
   choicesTexts[tempI] = 'To return to the start, press [1]';
   consequences[tempI] = [1];
 }
