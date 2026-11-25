@@ -34,7 +34,7 @@ function preload() {
   // Choose kites (1 → 4), or offer lighthouse keepers (2 → 2).
   tempI = 1;
   pageTexts[tempI] =
-    'The story begins with the frog baker living in deep wood is walking back from after work.    ';
+    'The story begins with the frog baker living in deep wood is walking back from after.    ';
   choicesTexts[tempI] =
     'Go home , press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/kite_03.jpg');
