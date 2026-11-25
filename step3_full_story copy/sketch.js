@@ -31,7 +31,7 @@ function preload() {
   consequences[tempI] = [1];
 
   // page 1
-  // Choose kites (1 → 4), or offer lighthouse keepers (2 → 2).
+  // Choose go back home (1 → 4), or offer lighthouse keepers (2 → 2).
   tempI = 1;
   pageTexts[tempI] =
     'The story begins with the frog baker living in deep wood is walking back from after work. ';
@@ -61,7 +61,7 @@ function preload() {
   consequences[tempI] = [17, 21];
 
   // page 4
-  // Request another description (1 → 9), or continue (2 → 5).
+  // choose Attic (1 → 9), or continue (2 → 5).
   tempI = 4;
   pageTexts[tempI] =
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
@@ -74,7 +74,7 @@ function preload() {
   // Let the kites dream (1 → 6), or continue to ribbons (2 → 7).
   tempI = 5;
   pageTexts[tempI] =
-    'You went out to find to find a docotr. 10 days after..... your sister became a TREE!!!!!';
+    'You went out to find to find a doctor. 10 days after..... your sister became a TREE!!!!!';
   choicesTexts[tempI] =
     "Game over, press [1];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kite_02.jpg');
@@ -111,7 +111,7 @@ function preload() {
   consequences[tempI] = [7, 10];
 
   // page 9
-  // Simplify the description (1 → 5), or approve and finish (2 → 21).
+  // Simplify the description (1 → 11), or approve and finish (2 → 21).
   tempI = 9;
   pageTexts[tempI] =
     'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
