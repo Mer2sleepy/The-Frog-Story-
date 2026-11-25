@@ -64,9 +64,9 @@ function preload() {
   // Request another description (1 → 9), or continue (2 → 5).
   tempI = 4;
   pageTexts[tempI] =
-    'Once, three paper kites slept in a lilac dusk, folded neat upon a windowsill. Their strings coiled like kittens’ tails, their tissue skins shimmering faintly with borrowed moon.';
+    'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
-    "If you'd prefer another description, press [1];\nif this one will do, press [2];\nTo go back, press [b]";
+    "go to attic, press [1];\nfind a doctor, press [2];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kites_01.jpg');
   consequences[tempI] = [9, 5];
 
