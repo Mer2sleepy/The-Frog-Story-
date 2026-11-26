@@ -31,54 +31,54 @@ function preload() {
   consequences[tempI] = [1];
 
   // page 1
-  // Choose go back home (1 → 4), or offer lighthouse keepers (2 → 2).
+  // Choose go back home (1 → 2)
   tempI = 1;
   pageTexts[tempI] =
     'The story begins with the frog baker living in deep wood is walking back from after work. ';
   choicesTexts[tempI] =
     'If so, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/kite_03.jpg');
-  consequences[tempI] = [4, 2];
+  consequences[tempI] = [2];
 
   // page 2
   // Choose keepers (1 → 16), or offer constellations (2 → 3).
   tempI = 2;
   pageTexts[tempI] =
-    'Would you prefer the tale of the three quiet lighthouse keepers?';
+    'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
-    'If so, press [1];\nif not, press [2];\nTo go back, press [b]';
+    'find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/lighthouse_01.jpg');
-  consequences[tempI] = [16, 3];
+  consequences[tempI] = [3, 4];
 
   // page 3
   // Choose constellations (1 → 17), or finish (2 → 21).
   tempI = 3;
   pageTexts[tempI] =
-    'Would you rather read the one about the three wandering constellations?';
+    'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!!!!?';
   choicesTexts[tempI] =
-    'If so, press [1];\nif not, press [2];\nTo go back, press [b]';
+    'Start over, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/kite_02.jpg');
-  consequences[tempI] = [17, 21];
+  consequences[tempI] = [1];
 
   // page 4
   // choose Attic (1 → 9), or continue (2 → 5).
   tempI = 4;
   pageTexts[tempI] =
-    'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
+    'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
   choicesTexts[tempI] =
-    "find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]";
+    "Start your adventure, press [1];\nscared and went back home, press [2];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kites_01.jpg');
-  consequences[tempI] = [9, 5];
+  consequences[tempI] = [5,6];
 
   // page 5
   // Let the kites dream (1 → 6), or continue to ribbons (2 → 7).
   tempI = 5;
   pageTexts[tempI] =
-    'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister';
+    'you ran home';
   choicesTexts[tempI] =
     "Start your adventure, press [1];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kite_02.jpg');
-  consequences[tempI] = [6, 7];
+  consequences[tempI] = [7, 8];
 
   // page 6
   // Hear the dream (1 → 11), or skip to ribbons (2 → 7).
@@ -88,7 +88,7 @@ function preload() {
   choicesTexts[tempI] =
     'If you wish to know their dream, press [1];\nif its neither here nor there, press [2];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/stars_01.jpg');
-  consequences[tempI] = [11, 7];
+  consequences[tempI] = [9, 10];
 
   // page 7
   // Change ribbon color (1 → 8), or continue (2 → 10).
