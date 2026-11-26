@@ -2,6 +2,12 @@
 // and scene audio. Arrays, image loading, and numeric choices build on stages 1–2.
 // declare our global
 // arrays (aka "model")
+
+//testing agaain in the thingy!
+
+
+
+
 let pageTexts = []; // array of texts
 let choicesTexts = []; // array of texts
 let pageImages = []; // array of images
