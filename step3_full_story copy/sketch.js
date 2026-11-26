@@ -190,7 +190,7 @@ function preload() {
   // Reject the watchers (1 → 21), or continue (2 → 18).
   tempI = 17;
   pageTexts[tempI] =
-    'THE END!!! (really No there is other mission you will be going.....).';
+    'THE END!!! (really???? NO there is other mission you will be going.....).';
   choicesTexts[tempI] =
     'THE END, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/stars_01.jpg');
