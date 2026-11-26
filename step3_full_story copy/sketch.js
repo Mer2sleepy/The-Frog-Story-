@@ -2,6 +2,12 @@
 // and scene audio. Arrays, image loading, and numeric choices build on stages 1–2.
 // declare our global
 // arrays (aka "model")
+
+//testing agaain in the thingy!
+
+
+
+
 let pageTexts = []; // array of texts
 let choicesTexts = []; // array of texts
 let pageImages = []; // array of images
@@ -9,15 +15,32 @@ let consequences = []; // array of lists (aka as arrays)
 
 // declare global var
 // to represent current page number (aka "state")
+
+let spritesheet; 
+let player1Sprites = [];
+let direction1 = 0
+let step1 = 0; 
+let x1, y1;
+let speed = 2; 
+let frameDelay = 6;
+const spritePages = [1];
+const spriteSize = 80;
+let pageForegroundImages = [];
+
+
 let currentPageIndex = 0;
 
-// declare global var
-// to store previously displayed page
-// Store only the last page left through a numbered choice. This is one saved index,
-// not a full history: pressing b repeatedly does not continue walking backward.
+
+//*below, in constant sprite pages, the numbers represent the pg numbers
+//*meaning, that if you add a comma, and another number, it would add where it is
+
+
+
 let previousPageIndex = 0;
 
 function preload() {
+  spritesheet = loadImage('./assets/cutout.png');
+
   // ********************
   // "The Frog Story""
   // ********************
@@ -37,8 +60,9 @@ function preload() {
     'The story begins with the frog baker living in deep wood is walking back from after work. ';
   choicesTexts[tempI] =
     'If so, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kite_03.jpg');
+  pageImages[tempI] = loadImage('./assets/sleep.jpg');
   consequences[tempI] = [2];
+  pageForegroundImages[tempI] = loadImage('./assets/speak.jpg');
 
   // page 2
   // Choose keepers (1 → 16), or offer constellations (2 → 3).
@@ -239,22 +263,21 @@ function preload() {
   consequences[tempI] = [1];
 }
 
-// This first setup is superseded by the later setup declaration in this same file.
-// JavaScript uses the later definition, which also creates the audio objects.
-function setup() {
-  createCanvas(windowWidth, windowHeight);
-  background(0);
-}
-
 // Delegate rendering to displayCurrentPage so the frame loop stays separate from layout.
 function draw() {
   displayCurrentPage();
 }
 
+function windowResized(){
+  resizeCanvas(windowWidth, windowHeight);
+}
+
+
 // Styling for the page layout
 // Compute margins, text-box sizes, and the page-number position from window dimensions.
 // pageTextHeight uses windowWidth, so vertical spacing also depends on window width.
 function displayCurrentPage() {
+
   let leftMargin = 100;
   let topMargin = leftMargin;
   let contentWidth = windowWidth - leftMargin * 2;
@@ -268,11 +291,21 @@ function displayCurrentPage() {
 // Unlike stage 2, this display uses background(image) without the blur filter.
 // Pages without an assigned image explicitly clear to black.
   // background image or solid
-  if (typeof pageImages[currentPageIndex] === 'undefined') {
-    background(0);
-  } else {
-    background(pageImages[currentPageIndex]);
+  background(0);
+  if (typeof pageImages[currentPageIndex] !== 'undefined') {
+   push();
+   imageMode(CORNER);
+   //draws the image to the canvas...
+   image(pageImages[currentPageIndex], 0, 0, windowWidth, windowHeight);
+    pop();
   }
+
+  if (pageForegroundImages[currentPageIndex]) {
+    push();
+    imageMode(CENTER);
+    image(pageForegroundImages[currentPageIndex], width / 2 - 20, height - 670, 870, 200);
+  }
+
 
 // Draw the story with a window-scaled font, then choices at a fixed size of 20,
 // and finally the current page index near the bottom as a navigation reference.
@@ -295,8 +328,72 @@ function displayCurrentPage() {
     choicesTextHeight
   );
 
-  text(currentPageIndex, pageNumX, pageNumY);
+ 
+
+
+ text(currentPageIndex, pageNumX, pageNumY);
+ //Meredith: I used a moving sprite code I found online, and tried to modify it here
+ //I used a lot of googling to try and integrate it. 
+
+if (spritePages.includes(currentPageIndex)) {
+  drawPlayerSprite(); 
+ }
 }
+ 
+function drawPlayerSprite(){
+  const moving = handleMovement();
+  const row = direction1 < 4 ? direction1 : direction1 - 4; 
+  const col = direction1 < 4 ? step1 % 3 : 3 + (step1 % 3);
+
+  if (player1Sprites[row] && player1Sprites[row][col]) {
+    image(player1Sprites[row][col], x1, y1, spriteSize, spriteSize);
+  }
+
+if (moving && frameCount % frameDelay === 0) {
+  step1 = (step1 + 1) % 3;
+
+
+  }
+}
+ 
+function handleMovement() {
+  let moving = false;
+
+  
+    if (keyIsDown(DOWN_ARROW)) {
+    direction1 = 0;
+    y1 += speed;
+    moving = true;
+  } else if (keyIsDown(LEFT_ARROW)) {
+    direction1 = 1;
+    x1 -= speed;
+    moving = true;
+  } else if (keyIsDown(RIGHT_ARROW)) {
+    direction1 = 2;
+    x1 += speed;
+    moving = true;
+  } else if (keyIsDown(UP_ARROW)) {
+    direction1 = 3;
+    y1 -= speed;
+    moving = true;
+  }
+
+  if (!moving) {
+    step1 = 0;
+  }
+
+x1 = constrain (x1, spriteSize / 2, width - spriteSize / 1);
+//Change the spriteSize (y1) in so u can change the starting point 
+//of the frog in terms of the y axis... 
+y1 = constrain (y1, spriteSize / .13, height - spriteSize / .1);
+return moving;
+}
+
+
+
+
+
+
 
 // --------------------------------
 
@@ -338,6 +435,28 @@ let pageAudio = {};
 function setup() {
   createCanvas(windowWidth, windowHeight);
   background(0);
+
+  if (spritesheet && spritesheet.width > 0 && spritesheet.height > 0) {
+    const frameWidth = spritesheet.width / 12;
+    const frameHeight = spritesheet.height / 4;
+    for (let row = 0; row < 4; row++) {
+      player1Sprites[row] = [];
+      for (let col = 0; col < 6; col++) {
+        player1Sprites[row][col] = spritesheet.get(
+          col * frameWidth,
+          row * frameHeight,
+          frameWidth,
+          frameHeight
+        );
+      }
+    }
+  }
+
+  x1 = width / 2;
+  y1 = height / 2;
+  imageMode(CENTER);
+
+
 
   // build audio objects
   Object.keys(pageAudioSrc).forEach(k => {
