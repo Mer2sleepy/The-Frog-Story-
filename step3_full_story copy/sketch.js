@@ -106,7 +106,7 @@ function preload() {
     'CONGRATULATIONS, ITEM ACQUIRED';
   choicesTexts[tempI] =
     "fight, press [1];\nTo go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/stars_02.jpg');
+  pageImages[tempI] = loadImage('./assets/mantis.jpg');
   consequences[tempI] = [10];
 
   // page 8
