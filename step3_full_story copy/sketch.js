@@ -17,6 +17,24 @@ let currentPageIndex = 0;
 // not a full history: pressing b repeatedly does not continue walking backward.
 let previousPageIndex = 0;
 
+// MAGICAL BOOK VARIABLES
+let bookX = 250;
+let bookY = 350;
+let bookOpened = false;
+
+// Loads images safely so missing files never freeze the screen on "Loading..."
+function safeLoadImage(path, index) {
+  loadImage(
+    path,
+    (img) => {
+      pageImages[index] = img;
+    },
+    () => {
+      console.warn("Missing image:", path);
+    }
+  );
+}
+
 function preload() {
   // ********************
   // "The Frog Story""
@@ -230,16 +248,119 @@ function preload() {
   consequences[tempI] = [1];
 }
 
-// This first setup is superseded by the later setup declaration in this same file.
-// JavaScript uses the later definition, which also creates the audio objects.
-function setup() {
-  createCanvas(windowWidth, windowHeight);
-  background(0);
+// =====================================
+// DRAW CLOSED BOOK
+// =====================================
+function drawClosedBook() {
+  push();
+  rectMode(CENTER);
+
+  stroke(235, 190, 90);
+  strokeWeight(4);
+  fill(95, 45, 135);
+  rect(bookX, bookY, 105, 160, 12);
+
+  noStroke();
+  fill(255, 220, 110);
+  textAlign(CENTER, CENTER);
+  textSize(38);
+  text("✦", bookX, bookY - 25);
+
+  textSize(10);
+  text("MAGIC BOOK", bookX, bookY + 20);
+
+  fill(255);
+  textSize(11);
+  text("Click the book to open it!", bookX, bookY + 105);
+  pop();
 }
 
-// Delegate rendering to displayCurrentPage so the frame loop stays separate from layout.
+// =====================================
+// DRAW OPEN BOOK
+// =====================================
+function drawOpenBook() {
+  push();
+  rectMode(CENTER);
+
+  stroke(100, 65, 35);
+  strokeWeight(3);
+  fill(255, 244, 210);
+  rect(width / 2, height / 2, 570, 370, 12);
+
+  noStroke();
+  fill(85, 45, 110);
+  textAlign(CENTER, CENTER);
+  textSize(25);
+  text("THE MAGICAL CAKE", width / 2, height / 2 - 135);
+
+  textAlign(LEFT, TOP);
+  fill(65, 45, 35);
+  textSize(20);
+  text(
+    "1. Bottle of Lightning\n\n" +
+    "2. Bottle of Fairy Dust\n\n" +
+    "3. Mantis Arm",
+    width / 2 - 110,
+    height / 2 - 55
+  );
+
+  // Close button
+  rectMode(CORNER);
+  fill(110, 55, 140);
+  rect(width - 150, 35, 110, 42, 8);
+
+  fill(255);
+  textAlign(CENTER, CENTER);
+  textSize(16);
+  text("CLOSE", width - 95, 56);
+  pop();
+}
+
 function draw() {
   displayCurrentPage();
+
+  // Show the magical book only on attic page (page 4)
+  if (currentPageIndex === 4) {
+    if (bookOpened === false) {
+      drawClosedBook();
+    } else {
+      drawOpenBook();
+    }
+  }
+}
+
+// =====================================
+// MOUSE PRESSED — MAGICAL BOOK
+// =====================================
+function mousePressed() {
+  if (currentPageIndex === 4) {
+    if (bookOpened === false) {
+      if (
+        mouseX > bookX - 60 &&
+        mouseX < bookX + 60 &&
+        mouseY > bookY - 90 &&
+        mouseY < bookY + 90
+      ) {
+        bookOpened = true;
+      }
+    } else {
+      if (
+        mouseX > width - 150 &&
+        mouseX < width - 40 &&
+        mouseY > 35 &&
+        mouseY < 77
+      ) {
+        bookOpened = false;
+      }
+    }
+  }
+}
+
+// Keep canvas and book position aligned if window size changes
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  bookX = width * 0.78;
+  bookY = height * 0.55;
 }
 
 // Styling for the page layout
@@ -268,7 +389,8 @@ function displayCurrentPage() {
 // Draw the story with a window-scaled font, then choices at a fixed size of 20,
 // and finally the current page index near the bottom as a navigation reference.
   fill(255);
-  textSize(windowWidth / 33);
+  textAlign(LEFT, TOP);
+  textSize(constrain(width / 35, 18, 34));
   text(
     pageTexts[currentPageIndex],
     leftMargin,
@@ -369,21 +491,35 @@ function playSceneAudio(index) {
 // For numbered choices, validate the array position before saving the page being left.
 // Only a valid choice updates the current page and starts its associated clip.
 function keyPressed() {
-  if (key === 'b') {
-    currentPageIndex = previousPageIndex;
-    playSceneAudio(currentPageIndex);
-  } else {
-    let consequencesCurrentPage = consequences[currentPageIndex];
-    let userInputAsInt = parseInt(key);
-    let consequencesIndex = userInputAsInt - 1;
+  // Stop navigation while the magical book is open
+  if (bookOpened === true) {
+    return;
+  }
 
-    if (
-      consequencesIndex >= 0 &&
-      consequencesIndex < consequencesCurrentPage.length
-    ) {
-      previousPageIndex = currentPageIndex;
-      currentPageIndex = consequencesCurrentPage[consequencesIndex];
-      playSceneAudio(currentPageIndex);
-    }
+  // Go back to the previous page
+  if (key === 'b' || key === 'B') {
+    currentPageIndex = previousPageIndex;
+    bookOpened = false;
+    playSceneAudio(currentPageIndex);
+    return;
+  }
+
+  let consequencesCurrentPage = consequences[currentPageIndex];
+  if (!consequencesCurrentPage) {
+    return;
+  }
+
+  let userInputAsInt = parseInt(key);
+  let consequencesIndex = userInputAsInt - 1;
+
+  if (
+    Number.isInteger(userInputAsInt) &&
+    consequencesIndex >= 0 &&
+    consequencesIndex < consequencesCurrentPage.length
+  ) {
+    previousPageIndex = currentPageIndex;
+    currentPageIndex = consequencesCurrentPage[consequencesIndex];
+    bookOpened = false;
+    playSceneAudio(currentPageIndex);
   }
 }
