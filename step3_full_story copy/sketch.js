@@ -58,7 +58,7 @@ function preload() {
   choicesTexts[tempI] =
     'Start over, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/kite_02.jpg');
-  consequences[tempI] = [1];
+  consequences[tempI] = [2];
 
   // page 4
   // choose Attic (1 → 9), or continue (2 → 5).
@@ -74,21 +74,21 @@ function preload() {
   // Let the kites dream (1 → 6), or continue to ribbons (2 → 7).
   tempI = 5;
   pageTexts[tempI] =
-    'you ran home';
+    'You walk up to the mountain and found three path ways, you are thinking which way to go';
   choicesTexts[tempI] =
-    "Start your adventure, press [1];\nTo go back, press [b]";
+    "walk left, press [1];\n walk middle, press [2];\nwalk right, press [3];To go back, press [b]";
   pageImages[tempI] = loadImage('./assets/kite_02.jpg');
-  consequences[tempI] = [7, 8];
+  consequences[tempI] = [7, 8, 9];
 
   // page 6
   // Hear the dream (1 → 11), or skip to ribbons (2 → 7).
   tempI = 6;
   pageTexts[tempI] =
-    'They were dreaming, of course. Kites dream always—of thermals, tall coasts, and a sea that hums like a shell held to the heart.';
+    'You went back home and you wathced your sister became a tree little by little and you can not do anything for her.';
   choicesTexts[tempI] =
-    'If you wish to know their dream, press [1];\nif its neither here nor there, press [2];\nTo go back, press [b]';
+    'Start over, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/stars_01.jpg');
-  consequences[tempI] = [9, 10];
+  consequences[tempI] = [4];
 
   // page 7
   // Change ribbon color (1 → 8), or continue (2 → 10).
