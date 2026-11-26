@@ -94,107 +94,107 @@ function preload() {
   // Change ribbon color (1 → 8), or continue (2 → 10).
   tempI = 7;
   pageTexts[tempI] =
-    'Their tails wore tinkling bells, and each bell wore a ribbon: one sable, one copper, one pale-gold as morning tea.';
+    'You walk in and saw a pink big mantis sleeping, you want the arm of the manits so you must have a fight.';
   choicesTexts[tempI] =
-    "If you'd prefer a different ribbon color, press [1];\nif you’re happy as is, press [2];\nTo go back, press [b]";
+    "fight, press [1];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/stars_02.jpg');
-  consequences[tempI] = [8, 10];
+  consequences[tempI] = [10];
 
   // page 8
   // Change color again (1 → 7), or accept indigo (2 → 10): a deliberate loop.
   tempI = 8;
   pageTexts[tempI] =
-    'Very well—indigo ribbons then, deep as a harbor at night.';
+    'Now you arrived at the fairy tree house and want to get some fairy dust so you and the fiary had a conversation.';
   choicesTexts[tempI] =
-    'If you’d like another color again, press [1];\nif indigo suits, press [2];\nTo go back, press [b]';
+    'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/kites_02.jpg');
-  consequences[tempI] = [7, 10];
+  consequences[tempI] = [11, 12];
 
   // page 9
   // Simplify the description (1 → 5), or approve and finish (2 → 21).
   tempI = 9;
   pageTexts[tempI] =
-    'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!!!! ';
+    'You walk up and arrive to the highest point of the mountain and a sudden lighting came and you got the lighting, YEAH!! ';
   choicesTexts[tempI] =
-    'You lose, press [2];\nTo go back, press [b]';
+    'You got all your ingredients, time to go home, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/lighthouse_01.jpg');
-  consequences[tempI] = [5, 21];
+  consequences[tempI] = [13];
 
   // page 10
   // Hear the dream (1 → 11), or move to the discussion (2 → 12).
   tempI = 10;
   pageTexts[tempI] =
-    'All three dreamed the same dream; for they adored one another and, old companions they were, their thoughts often braided in the breeze.';
+    'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
   choicesTexts[tempI] =
-    'If you wish to know their dream, press [1];\nif not, press [2];\nTo go back, press [b]';
+    'going to other paths, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/kites_02.jpg');
-  consequences[tempI] = [11, 12];
+  consequences[tempI] = [5];
 
   // page 11
   // Only one numbered destination: continue (1 → 12).
   tempI = 11;
   pageTexts[tempI] =
-    'They dreamed they rose for a night-flight and found the sky fenced with wires. Each star was locked behind a grid. Startled, they woke with a paper rustle.';
+    'You asked the fairy again but the fairy refused and fairy killed you and you DIED!!!!';
   choicesTexts[tempI] =
-    'If you wish to know why wires frightened them, ponder what wind desires; then, if it’s all the same, press [1];\nTo go back, press [b]';
+    'game over, start over, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/kites_03.jpg');
-  consequences[tempI] = [12];
+  consequences[tempI] = [8];
 
   // page 12
   // Jump to the quay passage (1 → 15), or hear the reaction (2 → 13).
   tempI = 12;
   pageTexts[tempI] =
-    "'Hush-a-skirl!' they whispered as their sticks straightened. 'What a sour dream we’ve flown through!' 'A bad omen,' said the first. 'A bind,' said the second. 'A clue,' said the third—cleverest of the trio. 'Let me explain...'";
+    "'You started to beat up the fairy and you win and got the fairy dust. '";
   choicesTexts[tempI] =
-    'If you can’t wait for the third kite’s analysis, press [1];\nif you’d rather hear the others’ reaction, press [2];\nTo go back, press [b]';
-  consequences[tempI] = [15, 13];
+    'going to the other paths, press [1];\nTo go back, press [b]';
+  consequences[tempI] = [5];
 
   // page 13
   // Both phrases instruct key 1; there is only one destination (1 → 14).
   tempI = 13;
   pageTexts[tempI] =
-    "'Since when do you lecture on dreams?' quivered the first. 'Yes—since when?' chimed the second, their bells politely cross.";
+    "'You got all your materials and started to walk back home but suddenly you saw a big ugly toad standing in front and said thank you for helping and got all those ingredients so i can make a magic bond and the world will be mine.'";
   choicesTexts[tempI] =
-    'If you too wish to know since when, press [1];\nif not, press [1] anyway—mystery loves company;\nTo go back, press [b]';
-  consequences[tempI] = [14];
+    'Fight, press [1];\nif not, press [2];\nTo go back, press [b]';
+  consequences[tempI] = [14,15];
 
   // page 14
   // Again only key 1 advances (1 → 15).
   tempI = 14;
   pageTexts[tempI] =
-    "'Since when?' sang the third. 'Who can say? I only know the wind speaks and I translate. Watch.'";
+    "'You now beat up with the toad, you not only need to save your sister but also the world. YOU WON!!!!'";
   choicesTexts[tempI] =
-    'If you wish to watch, press [1];\nif not, press [1] regardless—eyes open better in motion;\nTo go back, press [b]';
-  consequences[tempI] = [15];
+    'Go home, press [1];\nTo go back, press [b]';
+  consequences[tempI] = [16];
 
   // page 15
   // Visit the quay (1 → 16), or finish (2 → 21).
   tempI = 15;
   pageTexts[tempI] =
-    "'But why stir old gusts?' murmured the second. 'Your fright is fading already.' 'Agreed,' nodded the first. 'Let’s greet the briny light instead.' And so, slipping from the sill, they drifted down the lane to the quay’s washbasin of dawn.";
+    "'You got killed and the toad got the ingredients and made the magic bond. The world is doomed. your sister became a tree and died.";
   choicesTexts[tempI] =
-    'If you wish to see what happens at the quay, press [1];\nif not, press [2];\nTo go back, press [b]';
-  consequences[tempI] = [16, 21];
+    'start over, press [1];\nTo go back, press [b]';
+  consequences[tempI] = [13];
 
   // page 16
   // Reject the keepers (1 → 21), or continue (2 → 18).
   tempI = 16;
   pageTexts[tempI] =
-    'Three quiet lighthouse keepers watched them from the breakwater.';
+    'You walk back home with all the ingredients and made the magic cake and you save your sister!!!!';
   choicesTexts[tempI] =
-    'If you don’t care for the keepers, press [1];\nif you rather like them, press [2];\nTo go back, press [b]';
+    'we win , press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/lighthouse_02.jpg');
-  consequences[tempI] = [21, 18];
+  consequences[tempI] = [17];
 
   // page 17
   // Reject the watchers (1 → 21), or continue (2 → 18).
   tempI = 17;
   pageTexts[tempI] =
-    'Three wandering constellations tilted their heads and watched as well.';
+    'THE END!!! (really No there is other mission you will be going.....).';
   choicesTexts[tempI] =
-    'If you dislike being watched by stars, press [1];otherwise, it charms you, press [2];\nTo go back, press [b]';
+    'THE END, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/stars_01.jpg');
-  consequences[tempI] = [21, 18];
+  consequences[tempI] = [1];
 
   // page 18
   // Follow the kites home (1 → 19), or finish (2 → 21).
