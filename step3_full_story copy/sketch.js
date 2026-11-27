@@ -651,7 +651,7 @@ function drawOpenBook() {
   noStroke();
 
   // Dim the scene while the book is open
-  fill(0, 180);
+  fill(0, 210);
   rect(width / 2, height / 2, width, height);
 
   // Open pages
@@ -663,21 +663,24 @@ function drawOpenBook() {
   fill(220, 195, 140);
   rect(width / 2, height / 2, 24, 420, 8);
 
+  // ADD THIS LINE so text coordinates start from top-left instead of shifting up-left!
+  rectMode(CORNER);
+
   // Recipe text
   fill(70, 45, 25);
   textSize(20);
   textAlign(CENTER, TOP);
   text(
     'MAGICAL CAKE\n\n1. Mantis arm\n2. Fairy dust\n3. Lightning\n\nBring the ingredients\nhome to save your sister.',
-    width / 2 - 165,
-    height / 2 - 175,
+    width / 2 + 20,
+    height / 2 - 180,
     290,
-    350
+    360
   );
 
   // Close button
   fill(155, 45, 45);
-  rect(width - 95, 56, 110, 42, 10);
+  rect(width - 150, 35, 110, 42, 10);
   fill(255);
   textAlign(CENTER, CENTER);
   textSize(18);
