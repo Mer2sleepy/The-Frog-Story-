@@ -23,7 +23,7 @@ let step1 = 0;
 let x1, y1;
 let speed = 2; 
 let frameDelay = 6;
-const spritePages = [1];
+const spritePages = [1, 2];
 const spriteSize = 80;
 let pageForegroundImages = [];
 
@@ -114,23 +114,15 @@ function preload() {
   pageImages[tempI] = loadImage('./assets/stars_01.jpg');
   consequences[tempI] = [4];
 
-  // page 7
+
+   // page 7 (there is a mantis!!)
   // Change ribbon color (1 → 8), or continue (2 → 10).
   tempI = 7;
   pageTexts[tempI] =
-    'You walk in and saw a pink big mantis sleeping, you want the arm of the manits so you must have a fight.';
+    'uh oh a big mantis is sleeping!!!';
   choicesTexts[tempI] =
     "fight, press [1];\nTo go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/stars_02.jpg');
-  consequences[tempI] = [10];
-   // page 7
-  // Change ribbon color (1 → 8), or continue (2 → 10).
-  tempI = 7;
-  pageTexts[tempI] =
-    'CONGRATULATIONS, ITEM ACQUIRED';
-  choicesTexts[tempI] =
-    "fight, press [1];\nTo go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/mantis.jpg');
+  pageImages[tempI] = loadImage('./assets/MANTIS A.jpg');
   consequences[tempI] = [10];
 
   // page 8
@@ -266,6 +258,18 @@ function preload() {
   pageTexts[tempI] = 'your sister died and became tree forever. Ended!';
   choicesTexts[tempI] = 'To return to the start, press [1]';
   consequences[tempI] = [1];
+
+ // page 22
+  // Ending: key 1 returns to page 1, not title page 0.
+  tempI = 22;
+  pageTexts[tempI] = 'yay';
+  choicesTexts[tempI] = 'go back to the trident in the road';
+  pageImages[tempI] = loadImage('./assets/mantis.jpg');
+  consequences[tempI] = [5];
+
+
+
+
 }
 
 // Delegate rendering to displayCurrentPage so the frame loop stays separate from layout.
@@ -430,6 +434,7 @@ const pageAudioSrc = {
   19: './assets/audio/p19_back_home.mp3',
   20: './assets/audio/p20_no_sequel.mp3',
   21: './assets/audio/p21_ended.mp3',
+  1000: './assets/Audio/AE1 - Mysterious Age ~ Dark Ruins.mp3' ,
 };
 
 // 2) Create Audio objects (run once in setup)
@@ -505,10 +510,10 @@ function keyPressed() {
   if (currentPageIndex === 7 && key === '1') {
     document.getElementById('game').style.display = 'block';
     window.startMantoadBattle();
-    stopAllAudio();
+    playSceneAudio(1000);
     window.finishMantoadBattle = (won) => {
       document.getElementById("game").style.display = "none";
-      currentPageIndex = won ? 14 : 15;
+      currentPageIndex = won ? 22 : 15;
       playSceneAudio(currentPageIndex);
     };
 
