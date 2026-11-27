@@ -679,7 +679,7 @@ function drawOpenBook() {
   );
 
   // Close button
-  fill(155, 45, 45);
+  fill(155, 5, 45);
   rect(width - 150, 35, 110, 42, 10);
   fill(255);
   textAlign(CENTER, CENTER);
