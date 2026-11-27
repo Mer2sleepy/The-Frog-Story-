@@ -174,7 +174,7 @@ function preload() {
     'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
   choicesTexts[tempI] =
     'going to other paths, press [1];\nTo go back, press [b]';
-  safeLoadImage('./assets/kites_02.jpg', tempI);
+  safeLoadImage('./assets/mantis.jpg', tempI);
   consequences[tempI] = [5];
 
 
