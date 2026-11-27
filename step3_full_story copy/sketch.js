@@ -154,6 +154,11 @@ function preload() {
   pageImages[tempI] = loadImage('./assets/kites_02.jpg');
   consequences[tempI] = [5];
 
+
+
+  
+
+
   // page 11
   // Only one numbered destination: continue (1 → 12).
   tempI = 11;
@@ -324,13 +329,13 @@ function displayCurrentPage() {
 
  text(currentPageIndex, pageNumX, pageNumY);
  //Meredith: I used a moving sprite code I found online, and tried to modify it here
- //I used a lot of googling to try and integrate it. 
+ //I used a lot of googling to try and integrate it---
 
 if (spritePages.includes(currentPageIndex)) {
   drawPlayerSprite(); 
  }
 }
- 
+
 function drawPlayerSprite(){
   const moving = handleMovement();
   const row = direction1 < 4 ? direction1 : direction1 - 4; 
@@ -488,7 +493,24 @@ function playSceneAudio(index) {
 // For numbered choices, validate the array position before saving the page being left.
 // Only a valid choice updates the current page and starts its associated clip.
 function keyPressed() {
+  if (currentPageIndex === 7 && key === '1') {
+    document.getElementById('game').style.display = 'block';
+    window.startMantoadBattle();
+    stopAllAudio();
+    window.finishMantoadBattle = (won) => {
+      document.getElementById("game").style.display = "none";
+      currentPageIndex = won ? 14 : 15;
+      playSceneAudio(currentPageIndex);
+    };
+
+
+
+
+    return;
+  }
+
   if (key === 'b') {
+    document.getElementById('game').style.display = 'none';
     currentPageIndex = previousPageIndex;
     playSceneAudio(currentPageIndex);
   } else {

@@ -6,3 +6,19 @@ html, body {
 canvas {
   display: block;
 }
+
+.battle-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.battle-layer canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, 133.333vh);
+  height: min(100vh, 75vw);
+  transform: translate(-50%, -50%);
+}
