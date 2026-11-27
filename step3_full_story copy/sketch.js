@@ -687,3 +687,162 @@ function drawOpenBook() {
   text('Close', width - 95, 56);
   pop();
 }
+function mousePressed() {
+  if (currentPageIndex === 5) {
+
+let scene = "choice"; // Tracks the current state: "choice", "walking", or "next_scene"
+let charX = 100;      // Character's horizontal starting position
+let charY = 280;      // Character's vertical position
+let chosenPath = "";  // Stores which path the player picked
+
+function setup() {
+  createCanvas(600, 400);
+  textAlign(CENTER, CENTER);
+}
+
+function draw() {
+  background(220);
+
+  // Draw the ground
+  fill(100, 200, 100);
+  noStroke();
+  rect(0, 310, width, 90);
+
+  // 1. STATE: MAKING A CHOICE
+  if (scene === "choice") {
+    drawCharacter(charX, charY, false); // Standing still
+
+    // Story text
+    fill(0);
+    textSize(20);
+    textFont ('Fantasy',24)
+    text("You reach a fork in the road. Which way do you go?", width / 2, 80);
+
+    // Draw Choice Buttons
+    drawButton(100, 160, 160, 50, "Go to the Fairy Tree");
+    drawButton(300, 160, 160, 50, "Go to the Mantis");
+     drawButton(510, 160, 160, 50, "Go to the Mountain");
+  } 
+  
+  // 2. STATE: WALKING RIGHT
+  else if (scene === "walking") {
+    fill(0);
+    textSize(18);
+    text("Heading toward the " + chosenPath + "...", width / 2, 80);
+
+    // Move the character to the right
+    charX += 3; 
+    
+    // Draw the character with a walking animation
+    drawCharacter(charX, charY, true);
+
+    // Check if the character walked completely off the right side of the screen
+    if (charX > width + 30) {
+      scene = "next_scene"; // Switch to the next scene
+      charX = -30;          // Reset character to the left edge for the new scene
+    }
+  } 
+  
+  // 3. STATE: THE NEW SCENE
+  else if (scene === "next_scene") {
+    // Change background color based on the choice made earlier
+    if (chosenPath === "Fairy Tree") {
+      background(237, 205, 62); // Forest green
+    }     if (chosenPath === "Mantis") {
+      background(255, 186, 206);  // Castle slate gray
+    }    if (chosenPath === "Mountain") {
+      background(255, 186, 206);  // Castle slate gray
+    }
+
+    // Draw the ground again over the new background
+    fill(80, 160, 80);
+    rect(0, 310, width, 90);
+
+    // Have the character walk onto the new screen and stop at x = 150
+    if (charX < 150) {
+      charX += 3;
+      drawCharacter(charX, charY, true);
+    } else {
+      drawCharacter(charX, charY, false);
+      
+      // Show the new story text
+      fill(255);
+      textSize(24);
+      text("Welcome to the " + chosenPath + "!", width / 2, 120);
+      
+      // Reset button to try again
+      drawButton(width / 2, 200, 140, 40, "Play Again");
+    }
+  }
+}
+
+// Helper function to draw the character with simple walking legs
+function drawCharacter(x, y, isWalking) {
+  push();
+  translate(x, y);
+
+  // Body
+  fill(81, 176, 91);
+  rect(-15, -20, 30, 40, 5);
+
+  // Head
+  fill(128, 237, 139);
+  circle(0, -35, 25);
+
+  // Legs (animated if walking)
+  stroke(81, 176, 91);
+  strokeWeight(4);
+  if (isWalking) {
+    // sin() creates a smooth back-and-forth swinging motion
+    let swing = sin(frameCount * 0.25) * 12; 
+    line(-5, 20, -5 + swing, 35);
+    line(5, 20, 5 - swing, 35);
+  } else {
+    // Standing still
+    line(-5, 20, -5, 35);
+    line(5, 20, 5, 35);
+  }
+  pop();
+}
+
+// Helper function to draw clickable buttons
+function drawButton(x, y, w, h, label) {
+  rectMode(CENTER);
+  fill(255);
+  stroke(0);
+  strokeWeight(2);
+  rect(x, y, w, h, 8);
+
+  fill(0);
+  noStroke();
+  textSize(16);
+  text(label, x, y);
+  rectMode(CORNER); // Reset rectMode back to default
+}
+
+// Handle mouse clicks for choices
+function mousePressed() {
+  if (scene === "choice") {
+    // Check if "Go to the Forest" button was clicked
+    if (mouseX > 120 && mouseX < 280 && mouseY > 135 && mouseY < 185) {
+      chosenPath = "Fairy Tree";
+      scene = "walking";
+    }
+    // Check if "Go to the Castle" button was clicked
+    if (mouseX > 290 && mouseX < 380 && mouseY > 135 && mouseY < 185) {
+      chosenPath = "Mantis";
+      scene = "walking";
+    }
+         if (mouseX > 520 && mouseX < 600 && mouseY > 135 && mouseY < 185) {
+      chosenPath = "Mountain";
+      scene = "walking";
+    }
+  } 
+  // Check if "Play Again" button was clicked
+  else if (scene === "next_scene" && charX >= 150) {
+    if (mouseX > width / 2 - 70 && mouseX < width / 2 + 70 && mouseY > 180 && mouseY < 220) {
+      charX = 100;
+      scene = "choice";
+    }
+  }
+}
