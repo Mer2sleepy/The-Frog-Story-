@@ -84,7 +84,7 @@ function preload() {
     'If so, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/sleep.jpg', tempI);
   consequences[tempI] = [2];
-  safeLoadImage('./assets/speak.jpg', tempI);
+  pageForegroundImages[tempI] = loadImage('./assets/speak.jpg');
 
   // page 2
   // Choose keepers (1 → 16), or offer constellations (2 → 3).
@@ -583,8 +583,7 @@ function keyPressed() {
     return;
   }
 
-  // Go back to the previous page
-  if (key === 'b' || key === 'B') {
+  // Start the battle on the mantis page.
   if (currentPageIndex === 7 && key === '1') {
     document.getElementById('game').style.display = 'block';
     window.startMantoadBattle();
@@ -601,7 +600,7 @@ function keyPressed() {
     return;
   }
 
-  if (key === 'b') {
+  if (key === 'b' || key === 'B') {
     document.getElementById('game').style.display = 'none';
     currentPageIndex = previousPageIndex;
     bookOpened = false;
