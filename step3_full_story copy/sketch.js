@@ -108,7 +108,7 @@ function preload() {
   // Hear the dream (1 → 11), or skip to ribbons (2 → 7).
   tempI = 6;
   pageTexts[tempI] =
-    'You went back home and you wathced your sister became a tree little by little and you can not do anything for her.';
+    'You went back home and you watched your sister became a tree little by little and you can not do anything for her.';
   choicesTexts[tempI] =
     'Start over, press [1];\nTo go back, press [b]';
   pageImages[tempI] = loadImage('./assets/stars_01.jpg');
@@ -122,6 +122,15 @@ function preload() {
   choicesTexts[tempI] =
     "fight, press [1];\nTo go back, press [b]";
   pageImages[tempI] = loadImage('./assets/stars_02.jpg');
+  consequences[tempI] = [10];
+   // page 7
+  // Change ribbon color (1 → 8), or continue (2 → 10).
+  tempI = 7;
+  pageTexts[tempI] =
+    'CONGRATULATIONS, ITEM ACQUIRED';
+  choicesTexts[tempI] =
+    "fight, press [1];\nTo go back, press [b]";
+  pageImages[tempI] = loadImage('./assets/mantis.jpg');
   consequences[tempI] = [10];
 
   // page 8
