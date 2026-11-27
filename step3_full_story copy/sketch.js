@@ -169,7 +169,7 @@ function preload() {
   // Change color again (1 → 7), or accept indigo (2 → 10): a deliberate loop.
   tempI = 9;
   pageTexts[tempI] =
-    'You'd like to get some fairy dust so you have a conversation with the fairy.';
+    'You'd like to gather some fairy dust so you have a conversation with the fairy.';
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
   safeLoadImage('./assets/kites_02.jpg', tempI);
