@@ -23,7 +23,7 @@ let step1 = 0;
 let x1, y1;
 let speed = 2; 
 let frameDelay = 6;
-const spritePages = [1, 2];
+const spritePages = [1];
 const spriteSize = 80;
 let pageForegroundImages = [];
 
@@ -84,7 +84,7 @@ function preload() {
     'If so, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/sleep.jpg', tempI);
   consequences[tempI] = [2];
-  pageForegroundImages[tempI] = loadImage('./assets/speak.jpg');
+  safeLoadImage('./assets/speak.jpg', tempI);
 
   // page 2
   // Choose keepers (1 → 16), or offer constellations (2 → 3).
@@ -93,7 +93,7 @@ function preload() {
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
     'find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]';
-  safeLoadImage('./assets/lighthouse_01.jpg', tempI);
+  safeLoadImage('./assets/frog.1.jpg', tempI);
   consequences[tempI] = [3, 4];
 
   // page 3
@@ -136,15 +136,23 @@ function preload() {
   safeLoadImage('./assets/stars_01.jpg', tempI);
   consequences[tempI] = [4];
 
-
-   // page 7 (there is a mantis!!)
+  // page 7
   // Change ribbon color (1 → 8), or continue (2 → 10).
   tempI = 7;
   pageTexts[tempI] =
-    'uh oh a big mantis is sleeping!!!';
+    'You walk in and saw a pink big mantis sleeping, you want the arm of the manits so you must have a fight.';
   choicesTexts[tempI] =
     "fight, press [1];\nTo go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/MANTIS A.jpg');
+  safeLoadImage('./assets/mantis.jpg', tempI);
+  consequences[tempI] = [10];
+   // page 7
+  // Change ribbon color (1 → 8), or continue (2 → 10).
+  tempI = 7;
+  pageTexts[tempI] =
+    'CONGRATULATIONS, ITEM ACQUIRED';
+  choicesTexts[tempI] =
+    "fight, press [1];\nTo go back, press [b]";
+  safeLoadImage('./assets/mantis.jpg', tempI);
   consequences[tempI] = [10];
 
   // page 8
@@ -176,11 +184,6 @@ function preload() {
     'going to other paths, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/kites_02.jpg', tempI);
   consequences[tempI] = [5];
-
-
-
-  
-
 
   // page 11
   // Only one numbered destination: continue (1 → 12).
@@ -280,18 +283,14 @@ function preload() {
   pageTexts[tempI] = 'your sister died and became tree forever. Ended!';
   choicesTexts[tempI] = 'To return to the start, press [1]';
   consequences[tempI] = [1];
+  assetsLoaded = true;
+}
 
- // page 22
-  // Ending: key 1 returns to page 1, not title page 0.
-  tempI = 22;
-  pageTexts[tempI] = 'yay';
-  choicesTexts[tempI] = 'go back to the trident in the road';
-  pageImages[tempI] = loadImage('./assets/mantis.jpg');
-  consequences[tempI] = [5];
-
-
-
-
+// This first setup is superseded by the later setup declaration in this same file.
+// JavaScript uses the later definition, which also creates the audio objects.
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+  background(0);
 }
 
 // Delegate rendering to displayCurrentPage so the frame loop stays separate from layout.
@@ -408,13 +407,13 @@ function displayCurrentPage() {
 
  text(currentPageIndex, pageNumX, pageNumY);
  //Meredith: I used a moving sprite code I found online, and tried to modify it here
- //I used a lot of googling to try and integrate it---
+ //I used a lot of googling to try and integrate it. 
 
 if (spritePages.includes(currentPageIndex)) {
   drawPlayerSprite(); 
  }
 }
-
+ 
 function drawPlayerSprite(){
   const moving = handleMovement();
   const row = direction1 < 4 ? direction1 : direction1 - 4; 
@@ -500,7 +499,6 @@ const pageAudioSrc = {
   19: './assets/audio/p19_back_home.mp3',
   20: './assets/audio/p20_no_sequel.mp3',
   21: './assets/audio/p21_ended.mp3',
-  1000: './assets/Audio/AE1 - Mysterious Age ~ Dark Ruins.mp3' ,
 };
 
 // 2) Create Audio objects (run once in setup)
@@ -583,25 +581,8 @@ function keyPressed() {
     return;
   }
 
-  // Start the battle on the mantis page.
-  if (currentPageIndex === 7 && key === '1') {
-    document.getElementById('game').style.display = 'block';
-    window.startMantoadBattle();
-    playSceneAudio(1000);
-    window.finishMantoadBattle = (won) => {
-      document.getElementById("game").style.display = "none";
-      currentPageIndex = won ? 22 : 15;
-      playSceneAudio(currentPageIndex);
-    };
-
-
-
-
-    return;
-  }
-
+  // Go back to the previous page
   if (key === 'b' || key === 'B') {
-    document.getElementById('game').style.display = 'none';
     currentPageIndex = previousPageIndex;
     bookOpened = false;
     playSceneAudio(currentPageIndex);
