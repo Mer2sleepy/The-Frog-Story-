@@ -4,6 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    
+
+
+
+
     <title>Sketch</title>
 
     <link rel="stylesheet" type="text/css" href="style.css">
@@ -13,6 +18,14 @@
   </head>
 
   <body>
+    <div id="loading-screen" aria-live="polite">
+      <div class="loading-content">
+        <div class="frog-loader">🐸</div>
+        <div>Loading...</div>
+      </div>
+    </div>
+    <div id="game" class="battle-layer"></div>
     <script src="sketch.js"></script>
+    <script type="module" src="./libraries/mantoad%20/main.js"></script>
   </body>
 </html>

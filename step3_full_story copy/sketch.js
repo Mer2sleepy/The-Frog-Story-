@@ -2,6 +2,12 @@
 // and scene audio. Arrays, image loading, and numeric choices build on stages 1–2.
 // declare our global
 // arrays (aka "model")
+
+//testing agaain in the thingy!
+
+
+
+
 let pageTexts = []; // array of texts
 let choicesTexts = []; // array of texts
 let pageImages = []; // array of images
@@ -9,192 +15,238 @@ let consequences = []; // array of lists (aka as arrays)
 
 // declare global var
 // to represent current page number (aka "state")
+
+let spritesheet; 
+let player1Sprites = [];
+let direction1 = 0
+let step1 = 0; 
+let x1, y1;
+let speed = 2; 
+let frameDelay = 6;
+const spritePages = [1, 2];
+const spriteSize = 80;
+let pageForegroundImages = [];
+
+
 let currentPageIndex = 0;
 
-// declare global var
-// to store previously displayed page
-// Store only the last page left through a numbered choice. This is one saved index,
-// not a full history: pressing b repeatedly does not continue walking backward.
+
+//*below, in constant sprite pages, the numbers represent the pg numbers
+//*meaning, that if you add a comma, and another number, it would add where it is
+
+
+
 let previousPageIndex = 0;
 
+// MAGICAL BOOK VARIABLES
+let bookX = 250;
+let bookY = 350;
+let bookOpened = false;
+
+// Loads images safely so missing files never freeze the screen on "Loading..."
+function safeLoadImage(path, index) {
+  loadImage(
+    path,
+    (img) => {
+      pageImages[index] = img;
+    },
+    () => {
+      console.warn("Missing image:", path);
+    }
+  );
+}
+
 function preload() {
+  spritesheet = loadImage(
+    './assets/cutout.png',
+    () => {},
+    () => console.warn('Missing image: ./assets/cutout.png')
+  );
+
   // ********************
-  // "The Night of the Paper Kites"
+  // "The Frog Story""
   // ********************
 
 // tempI groups the assignments for one scene under a single index.
 // Each consequences array lists destinations in key order: [1], then [2].
 // The page blocks below repeat this pattern; the short notes describe their routes.
   let tempI = 0;
-  pageTexts[tempI] = 'The Night of the Paper Kites';
+  pageTexts[tempI] = 'THE FROG STORY!!!' ;
   choicesTexts[tempI] = 'To begin, press 1';
   consequences[tempI] = [1];
 
   // page 1
-  // Choose kites (1 → 4), or offer lighthouse keepers (2 → 2).
+  // Choose go back home (1 → 2)
   tempI = 1;
   pageTexts[tempI] =
-    'Would you like to hear the tale of moonlit paper kites?';
+    'The story begins with the frog baker living in deep wood is walking back from after work. ';
   choicesTexts[tempI] =
-    'If so, press [1];\nif not, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kite_03.jpg');
-  consequences[tempI] = [4, 2];
+    'If so, press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/sleep.jpg', tempI);
+  consequences[tempI] = [2];
+  pageForegroundImages[tempI] = loadImage('./assets/speak.jpg');
 
   // page 2
   // Choose keepers (1 → 16), or offer constellations (2 → 3).
   tempI = 2;
   pageTexts[tempI] =
-    'Would you prefer the tale of the three quiet lighthouse keepers?';
+    'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
-    'If so, press [1];\nif not, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/lighthouse_01.jpg');
-  consequences[tempI] = [16, 3];
+    'find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]';
+  safeLoadImage('./assets/lighthouse_01.jpg', tempI);
+  consequences[tempI] = [3, 4];
 
   // page 3
   // Choose constellations (1 → 17), or finish (2 → 21).
   tempI = 3;
   pageTexts[tempI] =
-    'Would you rather read the one about the three wandering constellations?';
+    'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!!!!?';
   choicesTexts[tempI] =
-    'If so, press [1];\nif not, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kite_02.jpg');
-  consequences[tempI] = [17, 21];
+    'Start over, press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/kite_02.jpg', tempI);
+  consequences[tempI] = [2];
 
   // page 4
-  // Request another description (1 → 9), or continue (2 → 5).
+  // choose Attic (1 → 9), or continue (2 → 5).
   tempI = 4;
   pageTexts[tempI] =
-    'Once, three paper kites slept in a lilac dusk, folded neat upon a windowsill. Their strings coiled like kittens’ tails, their tissue skins shimmering faintly with borrowed moon.';
+    'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
   choicesTexts[tempI] =
-    "If you'd prefer another description, press [1];\nif this one will do, press [2];\nTo go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/kites_01.jpg');
-  consequences[tempI] = [9, 5];
+    "Start your adventure, press [1];\nscared and went back home, press [2];\nTo go back, press [b]";
+  safeLoadImage('./assets/kites_01.jpg', tempI);
+  consequences[tempI] = [5,6];
 
   // page 5
   // Let the kites dream (1 → 6), or continue to ribbons (2 → 7).
   tempI = 5;
   pageTexts[tempI] =
-    'Their rest was blank and still. The truth is these little travelers seldom dream.';
+    'You walk up to the mountain and found three path ways, you are thinking which way to go';
   choicesTexts[tempI] =
-    "If you'd rather they did dream, press [1];\nif not, press [2];\nTo go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/kite_02.jpg');
-  consequences[tempI] = [6, 7];
+    "walk left, press [1];\n walk middle, press [2];\nwalk right, press [3];To go back, press [b]";
+  safeLoadImage('./assets/kite_02.jpg', tempI);
+  consequences[tempI] = [7, 8, 9];
 
   // page 6
   // Hear the dream (1 → 11), or skip to ribbons (2 → 7).
   tempI = 6;
   pageTexts[tempI] =
-    'They were dreaming, of course. Kites dream always—of thermals, tall coasts, and a sea that hums like a shell held to the heart.';
+    'You went back home and you watched your sister became a tree little by little and you can not do anything for her.';
   choicesTexts[tempI] =
-    'If you wish to know their dream, press [1];\nif its neither here nor there, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/stars_01.jpg');
-  consequences[tempI] = [11, 7];
+    'Start over, press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/stars_01.jpg', tempI);
+  consequences[tempI] = [4];
 
-  // page 7
+
+   // page 7 (there is a mantis!!)
   // Change ribbon color (1 → 8), or continue (2 → 10).
   tempI = 7;
   pageTexts[tempI] =
-    'Their tails wore tinkling bells, and each bell wore a ribbon: one sable, one copper, one pale-gold as morning tea.';
+    'uh oh a big mantis is sleeping!!!';
   choicesTexts[tempI] =
-    "If you'd prefer a different ribbon color, press [1];\nif you’re happy as is, press [2];\nTo go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/stars_02.jpg');
-  consequences[tempI] = [8, 10];
+    "fight, press [1];\nTo go back, press [b]";
+  pageImages[tempI] = loadImage('./assets/MANTIS A.jpg');
+  consequences[tempI] = [10];
 
   // page 8
   // Change color again (1 → 7), or accept indigo (2 → 10): a deliberate loop.
   tempI = 8;
   pageTexts[tempI] =
-    'Very well—indigo ribbons then, deep as a harbor at night.';
+    'Now you arrived at the fairy tree house and want to get some fairy dust so you and the fiary had a conversation.';
   choicesTexts[tempI] =
-    'If you’d like another color again, press [1];\nif indigo suits, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kites_02.jpg');
-  consequences[tempI] = [7, 10];
+    'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
+  safeLoadImage('./assets/kites_02.jpg', tempI);
+  consequences[tempI] = [11, 12];
 
   // page 9
   // Simplify the description (1 → 5), or approve and finish (2 → 21).
   tempI = 9;
   pageTexts[tempI] =
-    'They had silver thread along their seams and a secret stitched beneath: a map of winds no sailor had ever seen.';
+    'You walk up and arrive to the highest point of the mountain and a sudden lighting came and you got the lighting, YEAH!! ';
   choicesTexts[tempI] =
-    'If you’d prefer fewer embellishments, press [1];\nif you approve the silver thread, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/lighthouse_01.jpg');
-  consequences[tempI] = [5, 21];
+    'You got all your ingredients, time to go home, press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/lighthouse_01.jpg', tempI);
+  consequences[tempI] = [13];
 
   // page 10
   // Hear the dream (1 → 11), or move to the discussion (2 → 12).
   tempI = 10;
   pageTexts[tempI] =
-    'All three dreamed the same dream; for they adored one another and, old companions they were, their thoughts often braided in the breeze.';
+    'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
   choicesTexts[tempI] =
-    'If you wish to know their dream, press [1];\nif not, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kites_02.jpg');
-  consequences[tempI] = [11, 12];
+    'going to other paths, press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/kites_02.jpg', tempI);
+  consequences[tempI] = [5];
+
+
+
+  
+
 
   // page 11
   // Only one numbered destination: continue (1 → 12).
   tempI = 11;
   pageTexts[tempI] =
-    'They dreamed they rose for a night-flight and found the sky fenced with wires. Each star was locked behind a grid. Startled, they woke with a paper rustle.';
+    'You asked the fairy again but the fairy refused and fairy killed you and you DIED!!!!';
   choicesTexts[tempI] =
-    'If you wish to know why wires frightened them, ponder what wind desires; then, if it’s all the same, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kites_03.jpg');
-  consequences[tempI] = [12];
+    'game over, start over, press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/kites_03.jpg', tempI);
+  consequences[tempI] = [8];
 
   // page 12
   // Jump to the quay passage (1 → 15), or hear the reaction (2 → 13).
   tempI = 12;
   pageTexts[tempI] =
-    "'Hush-a-skirl!' they whispered as their sticks straightened. 'What a sour dream we’ve flown through!' 'A bad omen,' said the first. 'A bind,' said the second. 'A clue,' said the third—cleverest of the trio. 'Let me explain...'";
+    "'You started to beat up the fairy and you win and got the fairy dust. '";
   choicesTexts[tempI] =
-    'If you can’t wait for the third kite’s analysis, press [1];\nif you’d rather hear the others’ reaction, press [2];\nTo go back, press [b]';
-  consequences[tempI] = [15, 13];
+    'going to the other paths, press [1];\nTo go back, press [b]';
+  consequences[tempI] = [5];
 
   // page 13
   // Both phrases instruct key 1; there is only one destination (1 → 14).
   tempI = 13;
   pageTexts[tempI] =
-    "'Since when do you lecture on dreams?' quivered the first. 'Yes—since when?' chimed the second, their bells politely cross.";
+    "'You got all your materials and started to walk back home but suddenly you saw a big ugly toad standing in front and said thank you for helping and got all those ingredients so i can make a magic bond and the world will be mine.'";
   choicesTexts[tempI] =
-    'If you too wish to know since when, press [1];\nif not, press [1] anyway—mystery loves company;\nTo go back, press [b]';
-  consequences[tempI] = [14];
+    'Fight, press [1];\nif not, press [2];\nTo go back, press [b]';
+  consequences[tempI] = [14,15];
 
   // page 14
   // Again only key 1 advances (1 → 15).
   tempI = 14;
   pageTexts[tempI] =
-    "'Since when?' sang the third. 'Who can say? I only know the wind speaks and I translate. Watch.'";
+    "'You now beat up with the toad, you not only need to save your sister but also the world. YOU WON!!!!'";
   choicesTexts[tempI] =
-    'If you wish to watch, press [1];\nif not, press [1] regardless—eyes open better in motion;\nTo go back, press [b]';
-  consequences[tempI] = [15];
+    'Go home, press [1];\nTo go back, press [b]';
+  consequences[tempI] = [16];
 
   // page 15
   // Visit the quay (1 → 16), or finish (2 → 21).
   tempI = 15;
   pageTexts[tempI] =
-    "'But why stir old gusts?' murmured the second. 'Your fright is fading already.' 'Agreed,' nodded the first. 'Let’s greet the briny light instead.' And so, slipping from the sill, they drifted down the lane to the quay’s washbasin of dawn.";
+    "'You got killed and the toad got the ingredients and made the magic bond. The world is doomed. your sister became a tree and died.";
   choicesTexts[tempI] =
-    'If you wish to see what happens at the quay, press [1];\nif not, press [2];\nTo go back, press [b]';
-  consequences[tempI] = [16, 21];
+    'start over, press [1];\nTo go back, press [b]';
+  consequences[tempI] = [13];
 
   // page 16
   // Reject the keepers (1 → 21), or continue (2 → 18).
   tempI = 16;
   pageTexts[tempI] =
-    'Three quiet lighthouse keepers watched them from the breakwater.';
+    'You walk back home with all the ingredients and made the magic cake and you save your sister!!!!';
   choicesTexts[tempI] =
-    'If you don’t care for the keepers, press [1];\nif you rather like them, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/lighthouse_02.jpg');
-  consequences[tempI] = [21, 18];
+    'we win , press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/lighthouse_02.jpg', tempI);
+  consequences[tempI] = [17];
 
   // page 17
   // Reject the watchers (1 → 21), or continue (2 → 18).
   tempI = 17;
   pageTexts[tempI] =
-    'Three wandering constellations tilted their heads and watched as well.';
+    'THE END!!! (really???? NO there is other mission you will be going.....).';
   choicesTexts[tempI] =
-    'If you dislike being watched by stars, press [1];otherwise, it charms you, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/stars_01.jpg');
-  consequences[tempI] = [21, 18];
+    'THE END, press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/stars_01.jpg', tempI);
+  consequences[tempI] = [1];
 
   // page 18
   // Follow the kites home (1 → 19), or finish (2 → 21).
@@ -212,7 +264,7 @@ function preload() {
     'They slipped back through the window, wrapped their strings like scarves, and folded themselves to sleep once more.';
   choicesTexts[tempI] =
     'If you wish to know the sequel, press [1];\nif not, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kite_01.jpg');
+  safeLoadImage('./assets/kite_01.jpg', tempI);
   consequences[tempI] = [20, 21];
 
   // page 20
@@ -225,27 +277,81 @@ function preload() {
   // page 21
   // Alternative ending: key 1 also returns to page 1.
   tempI = 21;
-  pageTexts[tempI] = 'In this case too, the tale is finished. Ended!';
+  pageTexts[tempI] = 'your sister died and became tree forever. Ended!';
   choicesTexts[tempI] = 'To return to the start, press [1]';
   consequences[tempI] = [1];
-}
 
-// This first setup is superseded by the later setup declaration in this same file.
-// JavaScript uses the later definition, which also creates the audio objects.
-function setup() {
-  createCanvas(windowWidth, windowHeight);
-  background(0);
+ // page 22
+  // Ending: key 1 returns to page 1, not title page 0.
+  tempI = 22;
+  pageTexts[tempI] = 'yay';
+  choicesTexts[tempI] = 'go back to the trident in the road';
+  pageImages[tempI] = loadImage('./assets/mantis.jpg');
+  consequences[tempI] = [5];
+
+
+
+
 }
 
 // Delegate rendering to displayCurrentPage so the frame loop stays separate from layout.
 function draw() {
   displayCurrentPage();
+
+  // Show the magical book only on attic page (page 4)
+  if (currentPageIndex === 4) {
+    if (bookOpened === false) {
+      drawClosedBook();
+    } else {
+      drawOpenBook();
+    }
+  }
 }
+
+// =====================================
+// MOUSE PRESSED — MAGICAL BOOK
+// =====================================
+function mousePressed() {
+  if (currentPageIndex === 4) {
+    if (bookOpened === false) {
+      if (
+        mouseX > bookX - 60 &&
+        mouseX < bookX + 60 &&
+        mouseY > bookY - 90 &&
+        mouseY < bookY + 90
+      ) {
+        bookOpened = true;
+      }
+    } else {
+      if (
+        mouseX > width - 150 &&
+        mouseX < width - 40 &&
+        mouseY > 35 &&
+        mouseY < 77
+      ) {
+        bookOpened = false;
+      }
+    }
+  }
+}
+
+// Keep canvas and book position aligned if window size changes
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  bookX = width * 0.78;
+  bookY = height * 0.55;
+}
+
+function windowResized(){
+  resizeCanvas(windowWidth, windowHeight);
+}
+
 
 // Styling for the page layout
 // Compute margins, text-box sizes, and the page-number position from window dimensions.
 // pageTextHeight uses windowWidth, so vertical spacing also depends on window width.
 function displayCurrentPage() {
+
   let leftMargin = 100;
   let topMargin = leftMargin;
   let contentWidth = windowWidth - leftMargin * 2;
@@ -259,16 +365,27 @@ function displayCurrentPage() {
 // Unlike stage 2, this display uses background(image) without the blur filter.
 // Pages without an assigned image explicitly clear to black.
   // background image or solid
-  if (typeof pageImages[currentPageIndex] === 'undefined') {
-    background(0);
-  } else {
-    background(pageImages[currentPageIndex]);
+  background(0);
+  if (typeof pageImages[currentPageIndex] !== 'undefined') {
+   push();
+   imageMode(CORNER);
+   //draws the image to the canvas...
+   image(pageImages[currentPageIndex], 0, 0, windowWidth, windowHeight);
+    pop();
   }
+
+  if (pageForegroundImages[currentPageIndex]) {
+    push();
+    imageMode(CENTER);
+    image(pageForegroundImages[currentPageIndex], width / 2 - 20, height - 670, 870, 200);
+  }
+
 
 // Draw the story with a window-scaled font, then choices at a fixed size of 20,
 // and finally the current page index near the bottom as a navigation reference.
   fill(255);
-  textSize(windowWidth / 33);
+  textAlign(LEFT, TOP);
+  textSize(constrain(width / 35, 18, 34));
   text(
     pageTexts[currentPageIndex],
     leftMargin,
@@ -286,8 +403,72 @@ function displayCurrentPage() {
     choicesTextHeight
   );
 
-  text(currentPageIndex, pageNumX, pageNumY);
+ 
+
+
+ text(currentPageIndex, pageNumX, pageNumY);
+ //Meredith: I used a moving sprite code I found online, and tried to modify it here
+ //I used a lot of googling to try and integrate it---
+
+if (spritePages.includes(currentPageIndex)) {
+  drawPlayerSprite(); 
+ }
 }
+
+function drawPlayerSprite(){
+  const moving = handleMovement();
+  const row = direction1 < 4 ? direction1 : direction1 - 4; 
+  const col = direction1 < 4 ? step1 % 3 : 3 + (step1 % 3);
+
+  if (player1Sprites[row] && player1Sprites[row][col]) {
+    image(player1Sprites[row][col], x1, y1, spriteSize, spriteSize);
+  }
+
+if (moving && frameCount % frameDelay === 0) {
+  step1 = (step1 + 1) % 3;
+
+
+  }
+}
+ 
+function handleMovement() {
+  let moving = false;
+
+  
+    if (keyIsDown(DOWN_ARROW)) {
+    direction1 = 0;
+    y1 += speed;
+    moving = true;
+  } else if (keyIsDown(LEFT_ARROW)) {
+    direction1 = 1;
+    x1 -= speed;
+    moving = true;
+  } else if (keyIsDown(RIGHT_ARROW)) {
+    direction1 = 2;
+    x1 += speed;
+    moving = true;
+  } else if (keyIsDown(UP_ARROW)) {
+    direction1 = 3;
+    y1 -= speed;
+    moving = true;
+  }
+
+  if (!moving) {
+    step1 = 0;
+  }
+
+x1 = constrain (x1, spriteSize / 2, width - spriteSize / 1);
+//Change the spriteSize (y1) in so u can change the starting point 
+//of the frog in terms of the y axis... 
+y1 = constrain (y1, spriteSize / .13, height - spriteSize / .1);
+return moving;
+}
+
+
+
+
+
+
 
 // --------------------------------
 
@@ -319,6 +500,7 @@ const pageAudioSrc = {
   19: './assets/audio/p19_back_home.mp3',
   20: './assets/audio/p20_no_sequel.mp3',
   21: './assets/audio/p21_ended.mp3',
+  1000: './assets/Audio/AE1 - Mysterious Age ~ Dark Ruins.mp3' ,
 };
 
 // 2) Create Audio objects (run once in setup)
@@ -330,6 +512,28 @@ function setup() {
   createCanvas(windowWidth, windowHeight);
   background(0);
 
+  if (spritesheet && spritesheet.width > 0 && spritesheet.height > 0) {
+    const frameWidth = spritesheet.width / 12;
+    const frameHeight = spritesheet.height / 4;
+    for (let row = 0; row < 4; row++) {
+      player1Sprites[row] = [];
+      for (let col = 0; col < 6; col++) {
+        player1Sprites[row][col] = spritesheet.get(
+          col * frameWidth,
+          row * frameHeight,
+          frameWidth,
+          frameHeight
+        );
+      }
+    }
+  }
+
+  x1 = width / 2;
+  y1 = height / 2;
+  imageMode(CENTER);
+
+
+
   // build audio objects
   Object.keys(pageAudioSrc).forEach(k => {
     const a = new Audio(pageAudioSrc[k]);
@@ -337,6 +541,11 @@ function setup() {
     a.volume = 0.9; // adjust as needed
     pageAudio[k] = a;
   });
+
+  const loadingScreen = document.getElementById('loading-screen');
+  if (loadingScreen) {
+    loadingScreen.remove();
+  }
 }
 
 // 3) Helpers to stop any currently playing clip and play scene audio
@@ -369,21 +578,131 @@ function playSceneAudio(index) {
 // For numbered choices, validate the array position before saving the page being left.
 // Only a valid choice updates the current page and starts its associated clip.
 function keyPressed() {
-  if (key === 'b') {
-    currentPageIndex = previousPageIndex;
-    playSceneAudio(currentPageIndex);
-  } else {
-    let consequencesCurrentPage = consequences[currentPageIndex];
-    let userInputAsInt = parseInt(key);
-    let consequencesIndex = userInputAsInt - 1;
-
-    if (
-      consequencesIndex >= 0 &&
-      consequencesIndex < consequencesCurrentPage.length
-    ) {
-      previousPageIndex = currentPageIndex;
-      currentPageIndex = consequencesCurrentPage[consequencesIndex];
-      playSceneAudio(currentPageIndex);
-    }
+  // Stop navigation while the magical book is open
+  if (bookOpened === true) {
+    return;
   }
+
+  // Start the battle on the mantis page.
+  if (currentPageIndex === 7 && key === '1') {
+    document.getElementById('game').style.display = 'block';
+    window.startMantoadBattle();
+    playSceneAudio(1000);
+    window.finishMantoadBattle = (won) => {
+      document.getElementById("game").style.display = "none";
+      currentPageIndex = won ? 22 : 15;
+      playSceneAudio(currentPageIndex);
+    };
+
+
+
+
+    return;
+  }
+
+  if (key === 'b' || key === 'B') {
+    document.getElementById('game').style.display = 'none';
+    currentPageIndex = previousPageIndex;
+    bookOpened = false;
+    playSceneAudio(currentPageIndex);
+    return;
+  }
+
+  let consequencesCurrentPage = consequences[currentPageIndex];
+  if (!consequencesCurrentPage) {
+    return;
+  }
+
+  let userInputAsInt = parseInt(key);
+  let consequencesIndex = userInputAsInt - 1;
+
+  if (
+    Number.isInteger(userInputAsInt) &&
+    consequencesIndex >= 0 &&
+    consequencesIndex < consequencesCurrentPage.length
+  ) {
+    previousPageIndex = currentPageIndex;
+    currentPageIndex = consequencesCurrentPage[consequencesIndex];
+    bookOpened = false;
+    playSceneAudio(currentPageIndex);
+  }
+}
+
+// =====================================
+// MAGICAL BOOK DRAWING
+// =====================================
+function drawClosedBook() {
+  push();
+  rectMode(CENTER);
+  imageMode(CENTER);
+  noStroke();
+
+  // Soft glow behind the book
+  drawingContext.shadowBlur = 30;
+  drawingContext.shadowColor = 'rgba(255, 220, 120, 0.85)';
+  fill(90, 45, 20);
+  rect(bookX, bookY, 130, 170, 10);
+
+  // Cover and spine
+  drawingContext.shadowBlur = 0;
+  fill(155, 95, 35);
+  rect(bookX, bookY, 120, 160, 8);
+  fill(95, 45, 20);
+  rect(bookX - 52, bookY, 16, 160, 8);
+
+  // Magical symbol
+  fill(255, 215, 90);
+  textAlign(CENTER, CENTER);
+  textSize(52);
+  text('✦', bookX + 8, bookY);
+
+  // Hint
+  textSize(18);
+  fill(255);
+  text('Click to open', bookX, bookY + 125);
+  pop();
+}
+
+function drawOpenBook() {
+  push();
+  rectMode(CENTER);
+  textAlign(CENTER, TOP);
+  noStroke();
+
+  // Dim the scene while the book is open
+  fill(0, 210);
+  rect(width / 2, height / 2, width, height);
+
+  // Open pages
+  fill(245, 225, 170);
+  rect(width / 2 - 165, height / 2, 310, 420, 12);
+  rect(width / 2 + 165, height / 2, 310, 420, 12);
+
+  // Folded center
+  fill(220, 195, 140);
+  rect(width / 2, height / 2, 24, 420, 8);
+
+  // ADD THIS LINE so text coordinates start from top-left instead of shifting up-left!
+  rectMode(CORNER);
+
+  // Recipe text
+  fill(70, 45, 25);
+  textSize(20);
+  textAlign(CENTER, TOP);
+  text(
+    'MAGICAL CAKE\n\n1. Mantis arm\n2. Fairy dust\n3. Lightning\n\nBring the ingredients\nhome to save your sister.',
+    width / 2 + 20,
+    height / 2 - 180,
+    290,
+    360
+  );
+
+  // Close button
+  fill(155, 45, 45);
+  rect(width - 150, 35, 110, 42, 10);
+  fill(255);
+  textAlign(CENTER, CENTER);
+  textSize(18);
+  text('Close', width - 95, 56);
+  pop();
 }
