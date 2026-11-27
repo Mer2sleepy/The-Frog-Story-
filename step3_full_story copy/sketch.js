@@ -159,15 +159,26 @@ function preload() {
   // Change color again (1 → 7), or accept indigo (2 → 10): a deliberate loop.
   tempI = 8;
   pageTexts[tempI] =
-    'Now you arrived at the fairy tree house and want to get some fairy dust so you and the fiary had a conversation.';
+    'Now you arrived at the fairy tree house.';
+  choicesTexts[tempI] =
+    'knock on the door, press [1];\n just walk in, press 2 [2];\nTo go back, press [b]';
+  safeLoadImage('./assets/kites_02.jpg', tempI);
+  consequences[tempI] = [11, 12];
+  
+    // page 8
+  // Change color again (1 → 7), or accept indigo (2 → 10): a deliberate loop.
+  tempI = 9;
+  pageTexts[tempI] =
+    'You'd like to get some fairy dust so you have a conversation with the fairy.';
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
   safeLoadImage('./assets/kites_02.jpg', tempI);
   consequences[tempI] = [11, 12];
 
+
   // page 9
   // Simplify the description (1 → 5), or approve and finish (2 → 21).
-  tempI = 9;
+  tempI = 10;
   pageTexts[tempI] =
     'You walk up and arrive to the highest point of the mountain and a sudden lighting came and you got the lighting, YEAH!! ';
   choicesTexts[tempI] =
@@ -177,7 +188,7 @@ function preload() {
 
   // page 10
   // Hear the dream (1 → 11), or move to the discussion (2 → 12).
-  tempI = 10;
+  tempI = 11;
   pageTexts[tempI] =
     'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
   choicesTexts[tempI] =
@@ -187,7 +198,7 @@ function preload() {
 
   // page 11
   // Only one numbered destination: continue (1 → 12).
-  tempI = 11;
+  tempI = 12;
   pageTexts[tempI] =
     'You asked the fairy again but the fairy refused and fairy killed you and you DIED!!!!';
   choicesTexts[tempI] =
@@ -197,7 +208,7 @@ function preload() {
 
   // page 12
   // Jump to the quay passage (1 → 15), or hear the reaction (2 → 13).
-  tempI = 12;
+  tempI = 13;
   pageTexts[tempI] =
     "'You started to beat up the fairy and you win and got the fairy dust. '";
   choicesTexts[tempI] =
@@ -206,7 +217,7 @@ function preload() {
 
   // page 13
   // Both phrases instruct key 1; there is only one destination (1 → 14).
-  tempI = 13;
+  tempI = 14;
   pageTexts[tempI] =
     "'You got all your materials and started to walk back home but suddenly you saw a big ugly toad standing in front and said thank you for helping and got all those ingredients so i can make a magic bond and the world will be mine.'";
   choicesTexts[tempI] =
@@ -215,7 +226,7 @@ function preload() {
 
   // page 14
   // Again only key 1 advances (1 → 15).
-  tempI = 14;
+  tempI = 15;
   pageTexts[tempI] =
     "'You now beat up with the toad, you not only need to save your sister but also the world. YOU WON!!!!'";
   choicesTexts[tempI] =
@@ -224,7 +235,7 @@ function preload() {
 
   // page 15
   // Visit the quay (1 → 16), or finish (2 → 21).
-  tempI = 15;
+  tempI = 16;
   pageTexts[tempI] =
     "'You got killed and the toad got the ingredients and made the magic bond. The world is doomed. your sister became a tree and died.";
   choicesTexts[tempI] =
@@ -233,7 +244,7 @@ function preload() {
 
   // page 16
   // Reject the keepers (1 → 21), or continue (2 → 18).
-  tempI = 16;
+  tempI = 17;
   pageTexts[tempI] =
     'You walk back home with all the ingredients and made the magic cake and you save your sister!!!!';
   choicesTexts[tempI] =
@@ -243,7 +254,7 @@ function preload() {
 
   // page 17
   // Reject the watchers (1 → 21), or continue (2 → 18).
-  tempI = 17;
+  tempI = 18;
   pageTexts[tempI] =
     'THE END!!! (really???? NO there is other mission you will be going.....).';
   choicesTexts[tempI] =
@@ -253,7 +264,7 @@ function preload() {
 
   // page 18
   // Follow the kites home (1 → 19), or finish (2 → 21).
-  tempI = 18;
+  tempI = 19;
   pageTexts[tempI] =
     'Noticing the gaze upon them, the bashful kites wheeled shyly and made for the alley’s gentle wind.';
   choicesTexts[tempI] =
@@ -262,7 +273,7 @@ function preload() {
 
   // page 19
   // Ask for a sequel (1 → 20), or finish (2 → 21).
-  tempI = 19;
+  tempI = 20;
   pageTexts[tempI] =
     'They slipped back through the window, wrapped their strings like scarves, and folded themselves to sleep once more.';
   choicesTexts[tempI] =
@@ -272,14 +283,14 @@ function preload() {
 
   // page 20
   // Ending: key 1 returns to page 1, not title page 0.
-  tempI = 20;
+  tempI = 21;
   pageTexts[tempI] = 'There is no sequel. The night is finished. Finished!';
   choicesTexts[tempI] = 'To go back to the start, press [1]';
   consequences[tempI] = [1];
 
   // page 21
   // Alternative ending: key 1 also returns to page 1.
-  tempI = 21;
+  tempI = 22;
   pageTexts[tempI] = 'your sister died and became tree forever. Ended!';
   choicesTexts[tempI] = 'To return to the start, press [1]';
   consequences[tempI] = [1];
