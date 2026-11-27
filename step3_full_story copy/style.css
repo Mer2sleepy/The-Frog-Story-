@@ -33,4 +33,18 @@ canvas {
 @keyframes frog-bounce {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-12px); }
+.battle-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.battle-layer canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(100vw, 133.333vh);
+  height: min(100vh, 75vw);
+  transform: translate(-50%, -50%);
 }
