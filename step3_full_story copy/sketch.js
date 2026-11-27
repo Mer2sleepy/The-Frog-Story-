@@ -651,7 +651,7 @@ function drawOpenBook() {
   noStroke();
 
   // Dim the scene while the book is open
-  fill(0, 200);
+  fill(0, 210);
   rect(width / 2, height / 2, width, height);
 
   // Open pages
