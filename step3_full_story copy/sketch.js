@@ -93,7 +93,7 @@ function preload() {
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
     'find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]';
-  safeLoadImage('./assets/frog1.jpg', tempI);
+  safeLoadImage('./assets/frog.1.jpg', tempI);
   consequences[tempI] = [3, 4];
 
   // page 3
