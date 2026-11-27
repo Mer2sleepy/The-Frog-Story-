@@ -38,8 +38,30 @@ let currentPageIndex = 0;
 
 let previousPageIndex = 0;
 
+// MAGICAL BOOK VARIABLES
+let bookX = 250;
+let bookY = 350;
+let bookOpened = false;
+
+// Loads images safely so missing files never freeze the screen on "Loading..."
+function safeLoadImage(path, index) {
+  loadImage(
+    path,
+    (img) => {
+      pageImages[index] = img;
+    },
+    () => {
+      console.warn("Missing image:", path);
+    }
+  );
+}
+
 function preload() {
-  spritesheet = loadImage('./assets/cutout.png');
+  spritesheet = loadImage(
+    './assets/cutout.png',
+    () => {},
+    () => console.warn('Missing image: ./assets/cutout.png')
+  );
 
   // ********************
   // "The Frog Story""
@@ -60,9 +82,9 @@ function preload() {
     'The story begins with the frog baker living in deep wood is walking back from after work. ';
   choicesTexts[tempI] =
     'If so, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/sleep.jpg');
+  safeLoadImage('./assets/sleep.jpg', tempI);
   consequences[tempI] = [2];
-  pageForegroundImages[tempI] = loadImage('./assets/speak.jpg');
+  safeLoadImage('./assets/speak.jpg', tempI);
 
   // page 2
   // Choose keepers (1 → 16), or offer constellations (2 → 3).
@@ -71,7 +93,7 @@ function preload() {
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
     'find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/lighthouse_01.jpg');
+  safeLoadImage('./assets/lighthouse_01.jpg', tempI);
   consequences[tempI] = [3, 4];
 
   // page 3
@@ -81,7 +103,7 @@ function preload() {
     'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!!!!?';
   choicesTexts[tempI] =
     'Start over, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kite_02.jpg');
+  safeLoadImage('./assets/kite_02.jpg', tempI);
   consequences[tempI] = [2];
 
   // page 4
@@ -91,7 +113,7 @@ function preload() {
     'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
   choicesTexts[tempI] =
     "Start your adventure, press [1];\nscared and went back home, press [2];\nTo go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/kites_01.jpg');
+  safeLoadImage('./assets/kites_01.jpg', tempI);
   consequences[tempI] = [5,6];
 
   // page 5
@@ -101,7 +123,7 @@ function preload() {
     'You walk up to the mountain and found three path ways, you are thinking which way to go';
   choicesTexts[tempI] =
     "walk left, press [1];\n walk middle, press [2];\nwalk right, press [3];To go back, press [b]";
-  pageImages[tempI] = loadImage('./assets/kite_02.jpg');
+  safeLoadImage('./assets/kite_02.jpg', tempI);
   consequences[tempI] = [7, 8, 9];
 
   // page 6
@@ -111,7 +133,7 @@ function preload() {
     'You went back home and you watched your sister became a tree little by little and you can not do anything for her.';
   choicesTexts[tempI] =
     'Start over, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/stars_01.jpg');
+  safeLoadImage('./assets/stars_01.jpg', tempI);
   consequences[tempI] = [4];
 
 
@@ -132,7 +154,7 @@ function preload() {
     'Now you arrived at the fairy tree house and want to get some fairy dust so you and the fiary had a conversation.';
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kites_02.jpg');
+  safeLoadImage('./assets/kites_02.jpg', tempI);
   consequences[tempI] = [11, 12];
 
   // page 9
@@ -142,7 +164,7 @@ function preload() {
     'You walk up and arrive to the highest point of the mountain and a sudden lighting came and you got the lighting, YEAH!! ';
   choicesTexts[tempI] =
     'You got all your ingredients, time to go home, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/lighthouse_01.jpg');
+  safeLoadImage('./assets/lighthouse_01.jpg', tempI);
   consequences[tempI] = [13];
 
   // page 10
@@ -152,7 +174,7 @@ function preload() {
     'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
   choicesTexts[tempI] =
     'going to other paths, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kites_02.jpg');
+  safeLoadImage('./assets/kites_02.jpg', tempI);
   consequences[tempI] = [5];
 
 
@@ -167,7 +189,7 @@ function preload() {
     'You asked the fairy again but the fairy refused and fairy killed you and you DIED!!!!';
   choicesTexts[tempI] =
     'game over, start over, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kites_03.jpg');
+  safeLoadImage('./assets/kites_03.jpg', tempI);
   consequences[tempI] = [8];
 
   // page 12
@@ -213,7 +235,7 @@ function preload() {
     'You walk back home with all the ingredients and made the magic cake and you save your sister!!!!';
   choicesTexts[tempI] =
     'we win , press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/lighthouse_02.jpg');
+  safeLoadImage('./assets/lighthouse_02.jpg', tempI);
   consequences[tempI] = [17];
 
   // page 17
@@ -223,7 +245,7 @@ function preload() {
     'THE END!!! (really???? NO there is other mission you will be going.....).';
   choicesTexts[tempI] =
     'THE END, press [1];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/stars_01.jpg');
+  safeLoadImage('./assets/stars_01.jpg', tempI);
   consequences[tempI] = [1];
 
   // page 18
@@ -242,7 +264,7 @@ function preload() {
     'They slipped back through the window, wrapped their strings like scarves, and folded themselves to sleep once more.';
   choicesTexts[tempI] =
     'If you wish to know the sequel, press [1];\nif not, press [2];\nTo go back, press [b]';
-  pageImages[tempI] = loadImage('./assets/kite_01.jpg');
+  safeLoadImage('./assets/kite_01.jpg', tempI);
   consequences[tempI] = [20, 21];
 
   // page 20
@@ -275,6 +297,49 @@ function preload() {
 // Delegate rendering to displayCurrentPage so the frame loop stays separate from layout.
 function draw() {
   displayCurrentPage();
+
+  // Show the magical book only on attic page (page 4)
+  if (currentPageIndex === 4) {
+    if (bookOpened === false) {
+      drawClosedBook();
+    } else {
+      drawOpenBook();
+    }
+  }
+}
+
+// =====================================
+// MOUSE PRESSED — MAGICAL BOOK
+// =====================================
+function mousePressed() {
+  if (currentPageIndex === 4) {
+    if (bookOpened === false) {
+      if (
+        mouseX > bookX - 60 &&
+        mouseX < bookX + 60 &&
+        mouseY > bookY - 90 &&
+        mouseY < bookY + 90
+      ) {
+        bookOpened = true;
+      }
+    } else {
+      if (
+        mouseX > width - 150 &&
+        mouseX < width - 40 &&
+        mouseY > 35 &&
+        mouseY < 77
+      ) {
+        bookOpened = false;
+      }
+    }
+  }
+}
+
+// Keep canvas and book position aligned if window size changes
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  bookX = width * 0.78;
+  bookY = height * 0.55;
 }
 
 function windowResized(){
@@ -319,7 +384,8 @@ function displayCurrentPage() {
 // Draw the story with a window-scaled font, then choices at a fixed size of 20,
 // and finally the current page index near the bottom as a navigation reference.
   fill(255);
-  textSize(windowWidth / 33);
+  textAlign(LEFT, TOP);
+  textSize(constrain(width / 35, 18, 34));
   text(
     pageTexts[currentPageIndex],
     leftMargin,
@@ -475,6 +541,11 @@ function setup() {
     a.volume = 0.9; // adjust as needed
     pageAudio[k] = a;
   });
+
+  const loadingScreen = document.getElementById('loading-screen');
+  if (loadingScreen) {
+    loadingScreen.remove();
+  }
 }
 
 // 3) Helpers to stop any currently playing clip and play scene audio
@@ -507,6 +578,13 @@ function playSceneAudio(index) {
 // For numbered choices, validate the array position before saving the page being left.
 // Only a valid choice updates the current page and starts its associated clip.
 function keyPressed() {
+  // Stop navigation while the magical book is open
+  if (bookOpened === true) {
+    return;
+  }
+
+  // Go back to the previous page
+  if (key === 'b' || key === 'B') {
   if (currentPageIndex === 7 && key === '1') {
     document.getElementById('game').style.display = 'block';
     window.startMantoadBattle();
@@ -526,19 +604,103 @@ function keyPressed() {
   if (key === 'b') {
     document.getElementById('game').style.display = 'none';
     currentPageIndex = previousPageIndex;
+    bookOpened = false;
     playSceneAudio(currentPageIndex);
-  } else {
-    let consequencesCurrentPage = consequences[currentPageIndex];
-    let userInputAsInt = parseInt(key);
-    let consequencesIndex = userInputAsInt - 1;
-
-    if (
-      consequencesIndex >= 0 &&
-      consequencesIndex < consequencesCurrentPage.length
-    ) {
-      previousPageIndex = currentPageIndex;
-      currentPageIndex = consequencesCurrentPage[consequencesIndex];
-      playSceneAudio(currentPageIndex);
-    }
+    return;
   }
+
+  let consequencesCurrentPage = consequences[currentPageIndex];
+  if (!consequencesCurrentPage) {
+    return;
+  }
+
+  let userInputAsInt = parseInt(key);
+  let consequencesIndex = userInputAsInt - 1;
+
+  if (
+    Number.isInteger(userInputAsInt) &&
+    consequencesIndex >= 0 &&
+    consequencesIndex < consequencesCurrentPage.length
+  ) {
+    previousPageIndex = currentPageIndex;
+    currentPageIndex = consequencesCurrentPage[consequencesIndex];
+    bookOpened = false;
+    playSceneAudio(currentPageIndex);
+  }
+}
+
+// =====================================
+// MAGICAL BOOK DRAWING
+// =====================================
+function drawClosedBook() {
+  push();
+  rectMode(CENTER);
+  imageMode(CENTER);
+  noStroke();
+
+  // Soft glow behind the book
+  drawingContext.shadowBlur = 30;
+  drawingContext.shadowColor = 'rgba(255, 220, 120, 0.85)';
+  fill(90, 45, 20);
+  rect(bookX, bookY, 130, 170, 10);
+
+  // Cover and spine
+  drawingContext.shadowBlur = 0;
+  fill(155, 95, 35);
+  rect(bookX, bookY, 120, 160, 8);
+  fill(95, 45, 20);
+  rect(bookX - 52, bookY, 16, 160, 8);
+
+  // Magical symbol
+  fill(255, 215, 90);
+  textAlign(CENTER, CENTER);
+  textSize(52);
+  text('✦', bookX + 8, bookY);
+
+  // Hint
+  textSize(18);
+  fill(255);
+  text('Click to open', bookX, bookY + 125);
+  pop();
+}
+
+function drawOpenBook() {
+  push();
+  rectMode(CENTER);
+  textAlign(CENTER, TOP);
+  noStroke();
+
+  // Dim the scene while the book is open
+  fill(0, 180);
+  rect(width / 2, height / 2, width, height);
+
+  // Open pages
+  fill(245, 225, 170);
+  rect(width / 2 - 165, height / 2, 310, 420, 12);
+  rect(width / 2 + 165, height / 2, 310, 420, 12);
+
+  // Folded center
+  fill(220, 195, 140);
+  rect(width / 2, height / 2, 24, 420, 8);
+
+  // Recipe text
+  fill(70, 45, 25);
+  textSize(20);
+  textAlign(CENTER, TOP);
+  text(
+    'MAGICAL CAKE\n\n1. Mantis arm\n2. Fairy dust\n3. Lightning\n\nBring the ingredients\nhome to save your sister.',
+    width / 2 - 165,
+    height / 2 - 175,
+    290,
+    350
+  );
+
+  // Close button
+  fill(155, 45, 45);
+  rect(width - 95, 56, 110, 42, 10);
+  fill(255);
+  textAlign(CENTER, CENTER);
+  textSize(18);
+  text('Close', width - 95, 56);
+  pop();
 }
