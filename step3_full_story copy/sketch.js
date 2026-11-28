@@ -68,9 +68,9 @@ function safeLoadImage(path, index) {
 
 function preload() {
   spritesheet = loadImage(
-    './assets/cutout.png',
+    './assets/silly.png',
     () => {},
-    () => console.warn('Missing image: ./assets/cutout.png')
+    () => console.warn('Missing image: ./assets/silly.png')
   );
 
   // ********************
