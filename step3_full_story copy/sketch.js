@@ -146,15 +146,7 @@ function preload() {
   safeLoadImage('./assets/stars_01.jpg', tempI);
   consequences[tempI] = [4];
 
-  // page 7
-  // (1 → 10)
-  tempI = 7;
-  pageTexts[tempI] =
-    'You walk in and saw a pink big mantis sleeping, you want the arm of the manits so you must have a fight.';
-  choicesTexts[tempI] =
-    "fight, press [1];\nTo go back, press [b]";
-  safeLoadImage('./assets/mantis.jpg', tempI);
-  consequences[tempI] = [10];
+
    // page 7
   // (1 → 10)
   tempI = 7;
@@ -164,6 +156,7 @@ function preload() {
     "fight, press [1];\nTo go back, press [b]";
   safeLoadImage('./assets/mantis.jpg', tempI);
   consequences[tempI] = [10];
+
 
   // page 8
   // (1 → 11), or (2 → 12)
@@ -191,7 +184,7 @@ function preload() {
   pageTexts[tempI] =
     'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
   choicesTexts[tempI] =
-    'going to other paths, press [1];\nTo go back, press [b]';
+    'going to other paths, press [1]';
   safeLoadImage('./assets/kites_02.jpg', tempI);
   consequences[tempI] = [5];
 
@@ -417,13 +410,14 @@ const pageAudioSrc = {
   19: './assets/audio/p19_back_home.mp3',
   20: './assets/audio/p20_no_sequel.mp3',
   21: './assets/audio/p21_ended.mp3',
+  1000:'./assets/audio/AE1 - Mysterious Age ~ Dark Ruins.mp3'
 };
 
 // 2) Create Audio objects (run once in setup)
 // The active (later) setup creates one reusable Audio object per listed page.
 // Object.keys visits the lookup keys; preload requests buffering and volume sets level.
 // No clip is played in setup, so the title page starts silent.
-let pageAudio = {};
+let pageAudio = {}; 
 function setup() {
   createCanvas(windowWidth, windowHeight);
   background(0);
@@ -506,6 +500,7 @@ function draw() {
     } else {
       drawOpenBook();
     }
+
   }
 
   // Show the Cooking Pot mini-game on page 16 below your original text
@@ -517,7 +512,10 @@ function draw() {
     drawCookingPot();
     drawIngredients();
     drawCookingUI();
+
   }
+
+  
 }
 
 // =====================================
@@ -591,6 +589,8 @@ function keyPressed() {
     bookOpened = false;
     playSceneAudio(currentPageIndex);
     return;
+
+
   }
 
   let consequencesCurrentPage = consequences[currentPageIndex];
@@ -731,10 +731,25 @@ function handleMovement() {
 // For numbered choices, validate the array position before saving the page being left.
 // Only a valid choice updates the current page and starts its associated clip.
 function keyPressed() {
+ 
+  
+ 
+ 
   // Stop navigation while the magical book is open
   if (bookOpened === true) {
     return;
   }
+
+  if (currentPageIndex === 7 && key === '1') {
+    const battleLayer = document.getElementById('game');
+    if (battleLayer && battleLayer.style.display !== 'block') {
+      battleLayer.style.display = 'block';
+      window.startMantoadBattle();
+      playSceneAudio(1000);
+    }
+    return;
+  }
+
 
   // Go back to the previous page
   if (key === 'b' || key === 'B') {
@@ -742,6 +757,7 @@ function keyPressed() {
     bookOpened = false;
     playSceneAudio(currentPageIndex);
     return;
+        if (document.getElementById("game").style.display === "block") return;
   }
 
   let consequencesCurrentPage = consequences[currentPageIndex];

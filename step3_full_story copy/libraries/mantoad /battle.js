@@ -58,12 +58,13 @@ export function makeBattle(p) {
     dialogBox: makeDialogBox(p, 0, 288),
     currentState: "default",
     npc: {
-      x: 350,
-      y: 20,
+      x: 270,
+      y: 18,
       spriteRef: null,
     },
     npcPokemon: makePokemon(
       "VENUSAUR",
+      //top is starting position 
       600,
       310,
       20,
@@ -138,11 +139,33 @@ export function makeBattle(p) {
       this.currentState = states.battleEnd;
     },
 
+    reset() {
+      this.currentState = states.default;
+      this.npc.x = 650;
+      this.npc.y = 20;
 
+      for (const pokemon of [this.npcPokemon, this.playerPokemon]) {
+        pokemon.x = pokemon === this.npcPokemon ? 600 : -170;
+        pokemon.y = pokemon === this.npcPokemon ? 20 : 128;
+        pokemon.hp = pokemon.maxHp;
+        pokemon.selectedAttack = null;
+        pokemon.isFainted = false;
+        pokemon.isAttacking = false;
+        pokemon.dataBox.healthBarLength = pokemon.dataBox.maxHealthBarLength;
+      }
+      this.npcPokemon.dataBox.x = -300;
+      this.playerPokemon.dataBox.x = 510;
+      this.dialogBox.currentTime = 0;
+      this.dialogBox.line = "";
+      this.dialogBox.lineChars = [];
+      this.dialogBox.isVisible = false;
+      this.dialogBox.onCompleteCallback = null;
+      this.dialogBox.isComplete = false;
+    },
 
     load() {
       this.battleBackgroundImage = p.loadImage("assets/fighting pictures/battle-background.png");
-      this.npc.spriteRef = p.loadImage("assets/fighting pictures/GENTLEMAN.png");
+      this.npc.spriteRef = p.loadImage("assets/fighting pictures/sleeping3.gif");
       this.npcPokemon.spriteRef = p.loadImage("assets/fighting pictures/VENUSAUR.png");
       this.playerPokemon.spriteRef = p.loadImage("assets/fighting pictures/BLASTOISE.png");
       this.playerPokemon.dataBox.spriteRef = p.loadImage(

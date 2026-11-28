@@ -43,7 +43,13 @@ new p5((p) => {
 
     if (!resultSent && battle.currentState === "winner-declared") {
       resultSent = true;
-      window.finishMantoadBattle(battle.npcPokemon.isFainted);
+      window.finishMantoadBattle = (won) => {
+        document.getElementById("game").style.display = "none";
+        previousPageIndex = 7;
+        currentPageIndex = won ? 10 : 6;
+        bookOpened = false;
+        playSceneAudio(currentPageIndex);
+      };      window.finishMantoadBattle(battle.npcPokemon.isFainted);
 
     }
   };
