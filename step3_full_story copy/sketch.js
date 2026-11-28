@@ -396,7 +396,7 @@ return moving;
 const pageAudioSrc = {
   0: './assets/audio/p0_title.mp3',
   1: './assets/audio/p1_intro.mp3',
-  2: './assets/audio/p2_lighthouse_prompt.mp3',
+  2: './assets/audio/Scare.mp3',
   3: './assets/audio/p3_constellations_prompt.mp3',
   4: './assets/audio/p4_kites_sleeping.mp3',
   5: './assets/audio/p5_seldom_dream.mp3',
