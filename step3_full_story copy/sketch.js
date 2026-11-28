@@ -94,7 +94,13 @@ function preload() {
     'If so, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/sleep.jpg', tempI);
   consequences[tempI] = [2];
-  safeLoadImage('./assets/speak.jpg', tempI);
+  loadImage(
+    './assets/speak.jpg',
+    (img) => {
+      pageForegroundImages[1] = img;
+    },
+  )
+  
 
   // page 2
   // Choose keepers (1 → 3), or offer constellations (2 → 4).
