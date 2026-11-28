@@ -97,7 +97,7 @@ function preload() {
   safeLoadImage('./assets/speak.jpg', tempI);
 
   // page 2
-  // Choose keepers (1 → 16), or offer constellations (2 → 3).
+  // Choose keepers (1 → 3), or offer constellations (2 → 4).
   tempI = 2;
   pageTexts[tempI] =
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
@@ -107,7 +107,7 @@ function preload() {
   consequences[tempI] = [3, 4];
 
   // page 3
-  // Choose constellations (1 → 17), or finish (2 → 21).
+  // Choose constellations (1 → 2)
   tempI = 3;
   pageTexts[tempI] =
     'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!!!!?';
@@ -117,7 +117,7 @@ function preload() {
   consequences[tempI] = [2];
 
   // page 4
-  // choose Attic (1 → 9), or continue (2 → 5).
+  // choose Attic (1 → 5), or continue (2 → 6).
   tempI = 4;
   pageTexts[tempI] =
     'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
@@ -127,7 +127,7 @@ function preload() {
   consequences[tempI] = [5,6];
 
   // page 5
-  // Let the kites dream (1 → 6), or continue to ribbons (2 → 7).
+  // (1 → 7), or (2 → 8), or (2 → 9) .
   tempI = 5;
   pageTexts[tempI] =
     'You walk up to the mountain and found three path ways, you are thinking which way to go';
@@ -137,7 +137,7 @@ function preload() {
   consequences[tempI] = [7, 8, 9];
 
   // page 6
-  // Hear the dream (1 → 11), or skip to ribbons (2 → 7).
+  // (1 → 4)
   tempI = 6;
   pageTexts[tempI] =
     'You went back home and you watched your sister became a tree little by little and you can not do anything for her.';
@@ -147,7 +147,7 @@ function preload() {
   consequences[tempI] = [4];
 
   // page 7
-  // Change ribbon color (1 → 8), or continue (2 → 10).
+  // (1 → 10)
   tempI = 7;
   pageTexts[tempI] =
     'You walk in and saw a pink big mantis sleeping, you want the arm of the manits so you must have a fight.';
@@ -156,7 +156,7 @@ function preload() {
   safeLoadImage('./assets/mantis.jpg', tempI);
   consequences[tempI] = [10];
    // page 7
-  // Change ribbon color (1 → 8), or continue (2 → 10).
+  // (1 → 10)
   tempI = 7;
   pageTexts[tempI] =
     'CONGRATULATIONS, ITEM ACQUIRED';
@@ -166,7 +166,7 @@ function preload() {
   consequences[tempI] = [10];
 
   // page 8
-  // Change color again (1 → 7), or accept indigo (2 → 10): a deliberate loop.
+  // (1 → 11), or (2 → 12)
   tempI = 8;
   pageTexts[tempI] =
     'Now you arrived at the fairy tree house and want to get some fairy dust so you and the fiary had a conversation.';
@@ -176,7 +176,7 @@ function preload() {
   consequences[tempI] = [11, 12];
 
   // page 9
-  // Simplify the description (1 → 5), or approve and finish (2 → 21).
+  // (1 → 13)
   tempI = 9;
   pageTexts[tempI] =
     'You walk up and arrive to the highest point of the mountain and a sudden lighting came and you got the lighting, YEAH!! ';
@@ -186,7 +186,7 @@ function preload() {
   consequences[tempI] = [13];
 
   // page 10
-  // Hear the dream (1 → 11), or move to the discussion (2 → 12).
+  // (1 → 5)
   tempI = 10;
   pageTexts[tempI] =
     'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
@@ -196,7 +196,7 @@ function preload() {
   consequences[tempI] = [5];
 
   // page 11
-  // Only one numbered destination: continue (1 → 12).
+  // (1 → 8).
   tempI = 11;
   pageTexts[tempI] =
     'You asked the fairy again but the fairy refused and fairy killed you and you DIED!!!!';
@@ -206,7 +206,7 @@ function preload() {
   consequences[tempI] = [8];
 
   // page 12
-  // Jump to the quay passage (1 → 15), or hear the reaction (2 → 13).
+  // (1 → 5)
   tempI = 12;
   pageTexts[tempI] =
     "'You started to beat up the fairy and you win and got the fairy dust. '";
@@ -215,7 +215,7 @@ function preload() {
   consequences[tempI] = [5];
 
   // page 13
-  // Both phrases instruct key 1; there is only one destination (1 → 14).
+  // (1 → 14), or (2 → 15).
   tempI = 13;
   pageTexts[tempI] =
     "'You got all your materials and started to walk back home but suddenly you saw a big ugly toad standing in front and said thank you for helping and got all those ingredients so i can make a magic bond and the world will be mine.'";
@@ -224,7 +224,7 @@ function preload() {
   consequences[tempI] = [14,15];
 
   // page 14
-  // Again only key 1 advances (1 → 15).
+  // (1 → 16).
   tempI = 14;
   pageTexts[tempI] =
     "'You now beat up with the toad, you not only need to save your sister but also the world. YOU WON!!!!'";
@@ -233,7 +233,7 @@ function preload() {
   consequences[tempI] = [16];
 
   // page 15
-  // Visit the quay (1 → 16), or finish (2 → 21).
+  // (1 → 13)
   tempI = 15;
   pageTexts[tempI] =
     "'You got killed and the toad got the ingredients and made the magic bond. The world is doomed. your sister became a tree and died.";
@@ -242,7 +242,7 @@ function preload() {
   consequences[tempI] = [13];
 
   // page 16
-  // Reject the keepers (1 → 21), or continue (2 → 18).
+  // (1 → 17)
   tempI = 16;
   pageTexts[tempI] =
     'You walk back home with all the ingredients and made the magic cake and you save your sister!!!!';
@@ -252,7 +252,7 @@ function preload() {
   consequences[tempI] = [17];
 
   // page 17
-  // Reject the watchers (1 → 21), or continue (2 → 18).
+  // (1 → 1)
   tempI = 17;
   pageTexts[tempI] =
     'THE END!!! (really???? NO there is other mission you will be going.....).';
@@ -262,7 +262,7 @@ function preload() {
   consequences[tempI] = [1];
 
   // page 18
-  // Follow the kites home (1 → 19), or finish (2 → 21).
+  // (1 → 19), or(2 → 21).
   tempI = 18;
   pageTexts[tempI] =
     'Noticing the gaze upon them, the bashful kites wheeled shyly and made for the alley’s gentle wind.';
@@ -859,7 +859,7 @@ function drawOpenBook() {
   textSize(20);
   textAlign(CENTER, TOP);
   text(
-    'MAGICAL CAKE\n\n1. Mantis arm\n2. Fairy dust\n3. Lightning\n\nBring the ingredients\nhome to save your sister.',
+    'TO MAKE MAGICAL CAKE GET:\n\n1. Mantis arm\n2. Fairy dust\n3. Lightning\n\n* WARNING:WILL MAKE MAGICAL ATOMIC BOND WHEN DONE WRONG!!! ',
     width / 2 + 20,
     height / 2 - 180,
     290,
