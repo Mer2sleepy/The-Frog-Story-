@@ -1107,7 +1107,7 @@ function cookingMouseReleased() {
     }
   } else {
     draggedItem.x = draggedItem.startX;
-    draggedItem.y = draggedItem.sartY;
+    draggedItem.y = draggedItem.startY;
   }
 
   draggedItem = null;
