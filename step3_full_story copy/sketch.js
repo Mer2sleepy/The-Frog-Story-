@@ -43,6 +43,16 @@ let bookX = 250;
 let bookY = 350;
 let bookOpened = false;
 
+// COOKING POT MINI-GAME VARIABLES (Page 16)
+let cookingPageIndex = 16;
+let pot = { x: 0, y: 0, r: 90 };
+let ingredients = [];
+let droppedInPot = [];
+let draggedItem = null;
+let cookedDish = null;
+let dishDescription = "";
+let bubbleTimer = 0;
+
 // Loads images safely so missing files never freeze the screen on "Loading..."
 function safeLoadImage(path, index) {
   loadImage(
@@ -286,65 +296,6 @@ function preload() {
   assetsLoaded = true;
 }
 
-// This first setup is superseded by the later setup declaration in this same file.
-// JavaScript uses the later definition, which also creates the audio objects.
-function setup() {
-  createCanvas(windowWidth, windowHeight);
-  background(0);
-}
-
-// Delegate rendering to displayCurrentPage so the frame loop stays separate from layout.
-function draw() {
-  displayCurrentPage();
-
-  // Show the magical book only on attic page (page 4)
-  if (currentPageIndex === 4) {
-    if (bookOpened === false) {
-      drawClosedBook();
-    } else {
-      drawOpenBook();
-    }
-  }
-}
-
-// =====================================
-// MOUSE PRESSED — MAGICAL BOOK
-// =====================================
-function mousePressed() {
-  if (currentPageIndex === 4) {
-    if (bookOpened === false) {
-      if (
-        mouseX > bookX - 60 &&
-        mouseX < bookX + 60 &&
-        mouseY > bookY - 90 &&
-        mouseY < bookY + 90
-      ) {
-        bookOpened = true;
-      }
-    } else {
-      if (
-        mouseX > width - 150 &&
-        mouseX < width - 40 &&
-        mouseY > 35 &&
-        mouseY < 77
-      ) {
-        bookOpened = false;
-      }
-    }
-  }
-}
-
-// Keep canvas and book position aligned if window size changes
-function windowResized() {
-  resizeCanvas(windowWidth, windowHeight);
-  bookX = width * 0.78;
-  bookY = height * 0.55;
-}
-
-function windowResized(){
-  resizeCanvas(windowWidth, windowHeight);
-}
-
 
 // Styling for the page layout
 // Compute margins, text-box sizes, and the page-number position from window dimensions.
@@ -530,6 +481,9 @@ function setup() {
   y1 = height / 2;
   imageMode(CENTER);
 
+  // Create the Page 16 ingredients once the canvas has a size.
+  setupCookingPot();
+
 
 
   // build audio objects
@@ -569,6 +523,240 @@ function playSceneAudio(index) {
     // playback will succeed after a user gesture (your keypress)
     a.play().catch(() => {});
   }
+}
+
+// =====================================
+// MAIN DRAW LOOP
+// =====================================
+function draw() {
+  // Always draw the current story page (text, choices, background image)
+  displayCurrentPage();
+
+  // Show the magical book only on attic page (page 4)
+  if (currentPageIndex === 4) {
+    if (bookOpened === false) {
+      drawClosedBook();
+    } else {
+      drawOpenBook();
+    }
+  }
+
+  // Show the Cooking Pot mini-game on page 16 below your original text
+  if (currentPageIndex === cookingPageIndex) {
+    if (ingredients.length === 0) {
+      setupCookingPot();
+    }
+    drawKitchenTable();
+    drawCookingPot();
+    drawIngredients();
+    drawCookingUI();
+  }
+}
+
+// =====================================
+// MOUSE & KEYBOARD CONTROLS
+// =====================================
+function mousePressed() {
+  // Page 4: Magical Book
+  if (currentPageIndex === 4) {
+    if (bookOpened === false) {
+      if (
+        mouseX > bookX - 60 &&
+        mouseX < bookX + 60 &&
+        mouseY > bookY - 90 &&
+        mouseY < bookY + 90
+      ) {
+        bookOpened = true;
+      }
+    } else {
+      if (
+        mouseX > width - 150 &&
+        mouseX < width - 40 &&
+        mouseY > 35 &&
+        mouseY < 77
+      ) {
+        bookOpened = false;
+      }
+    }
+    return;
+  }
+
+  // Page 16: Cooking Pot Mini-Game
+  if (currentPageIndex === cookingPageIndex) {
+    cookingMousePressed();
+  }
+}
+
+function mouseDragged() {
+  if (currentPageIndex === cookingPageIndex) {
+    cookingMouseDragged();
+  }
+}
+
+function mouseReleased() {
+  if (currentPageIndex === cookingPageIndex) {
+    cookingMouseReleased();
+  }
+}
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  bookX = width * 0.78;
+  bookY = height * 0.55;
+  updateCookingPositions();
+}
+
+function keyPressed() {
+  // Stop navigation while the magical book is open
+  if (bookOpened === true) {
+    return;
+  }
+
+  // Reset cooking pot with R on page 16
+  if (currentPageIndex === cookingPageIndex && (key === 'r' || key === 'R')) {
+    setupCookingPot();
+    return;
+  }
+
+  // Go back to the previous page
+  if (key === 'b' || key === 'B') {
+    currentPageIndex = previousPageIndex;
+    bookOpened = false;
+    playSceneAudio(currentPageIndex);
+    return;
+  }
+
+  let consequencesCurrentPage = consequences[currentPageIndex];
+  if (!consequencesCurrentPage) {
+    return;
+  }
+
+  let userInputAsInt = parseInt(key);
+  let consequencesIndex = userInputAsInt - 1;
+
+  if (
+    Number.isInteger(userInputAsInt) &&
+    consequencesIndex >= 0 &&
+    consequencesIndex < consequencesCurrentPage.length
+  ) {
+    previousPageIndex = currentPageIndex;
+    currentPageIndex = consequencesCurrentPage[consequencesIndex];
+    if (currentPageIndex === cookingPageIndex) {
+      setupCookingPot();
+    }
+    bookOpened = false;
+    playSceneAudio(currentPageIndex);
+  }
+}
+
+// =====================================
+// STORY PAGE RENDERING & SPRITE
+// =====================================
+function displayCurrentPage() {
+  let leftMargin = 100;
+  let topMargin = currentPageIndex === cookingPageIndex ? 36 : leftMargin;
+  let contentWidth = windowWidth - leftMargin * 2;
+  let contentMargin = currentPageIndex === cookingPageIndex ? 16 : 50;
+  let pageTextHeight = currentPageIndex === cookingPageIndex ? 95 : windowWidth * 0.4;
+  let choicesTextHeight = 125;
+  let choicesTextY = topMargin + pageTextHeight + contentMargin;
+  let pageNumX = windowWidth / 2;
+  let pageNumY = windowHeight * 0.95;
+
+  background(0);
+  if (typeof pageImages[currentPageIndex] !== 'undefined') {
+    push();
+    imageMode(CORNER);
+    image(pageImages[currentPageIndex], 0, 0, windowWidth, windowHeight);
+    pop();
+  }
+
+  if (pageForegroundImages[currentPageIndex]) {
+    push();
+    imageMode(CENTER);
+    image(pageForegroundImages[currentPageIndex], width / 2 - 20, height - 670, 870, 200);
+    pop();
+  }
+
+  // Subtle dark readability bar behind Page 16 text so words stay crisp
+  if (currentPageIndex === cookingPageIndex) {
+    push();
+    rectMode(CORNER);
+    noStroke();
+    fill(0, 150);
+    rect(leftMargin - 20, topMargin - 12, contentWidth + 40, pageTextHeight + choicesTextHeight - 10, 12);
+    pop();
+  }
+
+  fill(255);
+  textAlign(LEFT, TOP);
+  textSize(currentPageIndex === cookingPageIndex ? constrain(width / 42, 18, 26) : constrain(width / 35, 18, 34));
+  text(
+    pageTexts[currentPageIndex],
+    leftMargin,
+    topMargin,
+    contentWidth,
+    pageTextHeight
+  );
+
+  textSize(currentPageIndex === cookingPageIndex ? 17 : 20);
+  text(
+    choicesTexts[currentPageIndex],
+    leftMargin,
+    choicesTextY,
+    contentWidth,
+    choicesTextHeight
+  );
+
+  text(currentPageIndex, pageNumX, pageNumY);
+
+  if (spritePages.includes(currentPageIndex)) {
+    drawPlayerSprite();
+  }
+}
+
+function drawPlayerSprite() {
+  const moving = handleMovement();
+  const row = direction1 < 4 ? direction1 : direction1 - 4;
+  const col = direction1 < 4 ? step1 % 3 : 3 + (step1 % 3);
+
+  if (player1Sprites[row] && player1Sprites[row][col]) {
+    image(player1Sprites[row][col], x1, y1, spriteSize, spriteSize);
+  }
+
+  if (moving && frameCount % frameDelay === 0) {
+    step1 = (step1 + 1) % 3;
+  }
+}
+
+function handleMovement() {
+  let moving = false;
+
+  if (keyIsDown(DOWN_ARROW)) {
+    direction1 = 0;
+    y1 += speed;
+    moving = true;
+  } else if (keyIsDown(LEFT_ARROW)) {
+    direction1 = 1;
+    x1 -= speed;
+    moving = true;
+  } else if (keyIsDown(RIGHT_ARROW)) {
+    direction1 = 2;
+    x1 += speed;
+    moving = true;
+  } else if (keyIsDown(UP_ARROW)) {
+    direction1 = 3;
+    y1 -= speed;
+    moving = true;
+  }
+
+  if (!moving) {
+    step1 = 0;
+  }
+
+  x1 = constrain(x1, spriteSize / 2, width - spriteSize / 1);
+  y1 = constrain(y1, spriteSize / 0.13, height - spriteSize / 0.1);
+  return moving;
 }
 // --------------------------------
 
@@ -688,4 +876,239 @@ function drawOpenBook() {
   pop();
 }
 
-x
+// =====================================
+// COOKING POT MINI-GAME FUNCTIONS (Page 16)
+// =====================================
+function setupCookingPot() {
+  let centerX = width / 2;
+  let centerY = height * 0.64;
+  pot = { x: centerX + 90, y: centerY + 35, r: 90 };
+
+  let shelfX = centerX - 220;
+  ingredients = [
+    { name: "Mantis Leg", emoji: "🦗", color: "#4e9a51", x: shelfX, y: centerY - 95, startX: shelfX, startY: centerY - 95, r: 32, used: false },
+    { name: "Fairy Dust", emoji: "✨", color: "#e879f9", x: shelfX, y: centerY + 5,  startX: shelfX, startY: centerY + 5,  r: 32, used: false },
+    { name: "Lightning",  emoji: "⚡", color: "#facc15", x: shelfX, y: centerY + 105, startX: shelfX, startY: centerY + 105, r: 32, used: false }
+  ];
+  droppedInPot = [];
+  cookedDish = null;
+  dishDescription = "";
+}
+
+function updateCookingPositions() {
+  let centerX = width / 2;
+  let centerY = height * 0.64;
+  pot.x = centerX + 90;
+  pot.y = centerY + 35;
+
+  let shelfX = centerX - 220;
+  let offsets = [-95, 5, 105];
+  for (let i = 0; i < ingredients.length; i++) {
+    ingredients[i].startX = shelfX;
+    ingredients[i].startY = centerY + offsets[i];
+    if (!ingredients[i].used && ingredients[i] !== draggedItem) {
+      ingredients[i].x = ingredients[i].startX;
+      ingredients[i].y = ingredients[i].startY;
+    }
+  }
+}
+
+function drawKitchenTable() {
+  push();
+  rectMode(CORNER);
+  let tableY = pot.y + 30;
+
+  // Semi-transparent wooden table so your Page 16 background image still shows behind
+  noStroke();
+  fill(88, 60, 40, 230);
+  rect(0, tableY, width, height - tableY);
+  fill(70, 46, 30);
+  rect(0, tableY, width, 10);
+
+  // Ingredient shelf on the left
+  let shelfX = width / 2 - 220;
+  fill(64, 43, 28, 235);
+  stroke(45, 30, 18);
+  strokeWeight(3);
+  rect(shelfX - 90, height * 0.64 - 150, 180, 315, 14);
+  pop();
+}
+
+function drawCookingPot() {
+  push();
+  rectMode(CORNER);
+  fill(0, 0, 0, 80);
+  noStroke();
+  ellipse(pot.x, pot.y + 78, pot.r * 2.15, 34);
+
+  noFill();
+  stroke(35, 38, 44);
+  strokeWeight(9);
+  arc(pot.x - pot.r + 5, pot.y + 8, 40, 40, HALF_PI, PI + HALF_PI);
+  arc(pot.x + pot.r - 5, pot.y + 8, 40, 40, -HALF_PI, HALF_PI);
+
+  fill(52, 56, 64);
+  stroke(28, 30, 35);
+  strokeWeight(4);
+  arc(pot.x, pot.y, pot.r * 2, pot.r * 2, 0, PI, CHORD);
+  rect(pot.x - pot.r, pot.y - 24, pot.r * 2, 28, 8);
+
+  fill(38, 42, 48);
+  ellipse(pot.x, pot.y - 24, pot.r * 2, 40);
+
+  let liquidColor = color(85, 155, 195);
+  if (cookedDish) liquidColor = color(168, 85, 247);
+  else if (droppedInPot.length === 2) liquidColor = color(250, 204, 21);
+  else if (droppedInPot.length === 1) liquidColor = color(105, 195, 130);
+
+  fill(liquidColor);
+  noStroke();
+  ellipse(pot.x, pot.y - 22, pot.r * 1.78, 30);
+
+  if (droppedInPot.length > 0) {
+    bubbleTimer += 0.09;
+    fill(255, 250, 200, 190);
+    for (let i = 0; i < 6; i++) {
+      let bx = pot.x - 45 + i * 18;
+      let by = pot.y - 24 - abs(sin(bubbleTimer + i * 0.9)) * 22;
+      let br = 5 + sin(bubbleTimer * 2 + i) * 3;
+      circle(bx, by, br);
+    }
+  }
+  pop();
+}
+
+function drawIngredients() {
+  for (let item of ingredients) {
+    if (!item.used && item !== draggedItem) {
+      drawSingleIngredient(item, false);
+    }
+  }
+  if (draggedItem && !draggedItem.used) {
+    drawSingleIngredient(draggedItem, true);
+  }
+}
+
+function drawSingleIngredient(item, isDragging) {
+  push();
+  let drawR = isDragging ? item.r * 1.15 : item.r;
+
+  fill(0, 0, 0, 70);
+  noStroke();
+  circle(item.x + 3, item.y + 5, drawR * 2);
+
+  fill(item.color);
+  stroke(255, 240, 210);
+  strokeWeight(isDragging ? 3.5 : 2);
+  circle(item.x, item.y, drawR * 2);
+
+  textAlign(CENTER, CENTER);
+  textSize(24);
+  text(item.emoji, item.x, item.y + 1);
+
+  fill(245, 235, 220);
+  noStroke();
+  textSize(12);
+  text(item.name, item.x, item.y + drawR + 14);
+  pop();
+}
+
+function drawCookingUI() {
+  push();
+  rectMode(CORNER);
+  textAlign(CENTER, CENTER);
+
+  // Mini-game prompt above pot (below your original Page 16 story words)
+  fill(255, 240, 210);
+  textSize(18);
+  textStyle(BOLD);
+  text("Drag All 3 Ingredients into the Pot", pot.x, pot.y - 165);
+
+  textStyle(NORMAL);
+  textSize(14);
+  fill(220, 210, 195);
+  let insideText = droppedInPot.length > 0 ? "In pot: " + droppedInPot.join(" + ") : "Pot is empty (0/3)";
+  text(insideText, pot.x, pot.y - 142);
+
+  // Finished Magical Cake popup
+  if (cookedDish) {
+    noStroke();
+    fill(245, 210, 175);
+    rect(pot.x - 38, pot.y - 98, 76, 30, 6);
+    fill(255,165,210);
+    rect(pot.x - 40, pot.y - 103, 80, 12, 6);
+    fill(250, 204, 21);
+    rect(pot.x - 3, pot.y - 115, 6, 12, 2);
+
+    fill(255, 235, 130);
+    textSize(20);
+    textStyle(BOLD);
+    text("🎂 " + cookedDish + " ✨", pot.x, pot.y - 125);
+
+    // Cook Again button
+    fill(217, 107, 67);
+    rect(pot.x - 150, pot.y + 95, 135, 34, 9);
+    fill(255);
+    textSize(13);
+    textStyle(BOLD);
+    text("Cook Again (R)", pot.x - 82, pot.y + 112);
+
+    // Continue Story button (same as pressing 1)
+    fill(78, 154, 81);
+    rect(pot.x + 15, pot.y + 95, 135, 34, 9);
+    fill(255);
+    text("We Win! [1]", pot.x + 82, pot.y + 112);
+  }
+  pop();
+}
+
+function cookingMousePressed() {
+  if (cookedDish) {
+    // Cook Again button
+    if (mouseX > pot.x - 150 && mouseX < pot.x - 15 && mouseY > pot.y + 95 && mouseY < pot.y + 129) {
+      setupCookingPot();
+      return;
+    }
+    // We Win! [1] button -> advances to Page 17
+    if (mouseX > pot.x + 15 && mouseX < pot.x + 150 && mouseY > pot.y + 95 && mouseY < pot.y + 129) {
+      previousPageIndex = currentPageIndex;
+      currentPageIndex = 17;
+      playSceneAudio(currentPageIndex);
+      return;
+    }
+    return;
+  }
+
+  for (let item of ingredients) {
+    if (!item.used && dist(mouseX, mouseY, item.x, item.y) < item.r) {
+      draggedItem = item;
+      break;
+    }
+  }
+}
+
+function cookingMouseDragged() {
+  if (draggedItem) {
+    draggedItem.x = mouseX;
+    draggedItem.y = mouseY;
+  }
+}
+
+function cookingMouseReleased() {
+  if (!draggedItem) return;
+
+  if (dist(draggedItem.x, draggedItem.y, pot.x, pot.y - 15) < pot.r) {
+    draggedItem.used = true;
+    droppedInPot.push(draggedItem.name);
+
+    if (droppedInPot.length === 3) {
+      cookedDish = "Magical Cake";
+      dishDescription = "Crackling with mantis strength, fairy magic, and lightning!";
+    }
+  } else {
+    draggedItem.x = draggedItem.startX;
+    draggedItem.y = draggedItem.startY;
+  }
+
+  draggedItem = null;
+}
