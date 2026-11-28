@@ -687,3 +687,5 @@ function drawOpenBook() {
   text('Close', width - 95, 56);
   pop();
 }
+
+x
