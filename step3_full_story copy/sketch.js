@@ -45,7 +45,7 @@ let bookOpened = false;
 
 // COOKING POT MINI-GAME VARIABLES (Page 16)
 let cookingPageIndex = 16;
-let pot = { x: 0, y: 0, r: 90 };
+let pot = { x: 0, y: 0, r: 125 };
 let ingredients = [];
 let droppedInPot = [];
 let draggedItem = null;
@@ -849,7 +849,7 @@ function drawOpenBook() {
 function setupCookingPot() {
   let centerX = width / 2;
   let centerY = height * 0.64;
-  pot = { x: centerX + 90, y: centerY + 35, r: 90 };
+  pot = { x: centerX + 90, y: centerY + 35, r: 125};
 
   let shelfX = centerX - 220;
   ingredients = [
@@ -867,6 +867,7 @@ function updateCookingPositions() {
   let centerY = height * 0.64;
   pot.x = centerX + 90;
   pot.y = centerY + 35;
+  pot.r= 125;
 
   let shelfX = centerX - 220;
   let offsets = [-95, 5, 105];
@@ -906,22 +907,22 @@ function drawCookingPot() {
   rectMode(CORNER);
   fill(0, 0, 0, 80);
   noStroke();
-  ellipse(pot.x, pot.y + 78, pot.r * 2.15, 34);
+  ellipse(pot.x, pot.y + 112, pot.r * 2.15, 42);
 
   noFill();
   stroke(35, 38, 44);
-  strokeWeight(9);
-  arc(pot.x - pot.r + 5, pot.y + 8, 40, 40, HALF_PI, PI + HALF_PI);
-  arc(pot.x + pot.r - 5, pot.y + 8, 40, 40, -HALF_PI, HALF_PI);
+  strokeWeight(11);
+  arc(pot.x - pot.r + 5, pot.y + 8, 50, 50, HALF_PI, PI + HALF_PI);
+  arc(pot.x + pot.r - 5, pot.y + 8, 50, 50, -HALF_PI, HALF_PI);
 
   fill(52, 56, 64);
   stroke(28, 30, 35);
   strokeWeight(4);
   arc(pot.x, pot.y, pot.r * 2, pot.r * 2, 0, PI, CHORD);
-  rect(pot.x - pot.r, pot.y - 24, pot.r * 2, 28, 8);
+  rect(pot.x - pot.r, pot.y - 32, pot.r * 2, 36, 8);
 
   fill(38, 42, 48);
-  ellipse(pot.x, pot.y - 24, pot.r * 2, 40);
+  ellipse(pot.x, pot.y - 32, pot.r * 2, 52);
 
   let liquidColor = color(85, 155, 195);
   if (cookedDish) liquidColor = color(168, 85, 247);
@@ -930,15 +931,15 @@ function drawCookingPot() {
 
   fill(liquidColor);
   noStroke();
-  ellipse(pot.x, pot.y - 22, pot.r * 1.78, 30);
+  ellipse(pot.x, pot.y - 30, pot.r * 1.78, 40);
 
   if (droppedInPot.length > 0) {
     bubbleTimer += 0.09;
     fill(255, 250, 200, 190);
     for (let i = 0; i < 6; i++) {
-      let bx = pot.x - 45 + i * 18;
-      let by = pot.y - 24 - abs(sin(bubbleTimer + i * 0.9)) * 22;
-      let br = 5 + sin(bubbleTimer * 2 + i) * 3;
+      let bx = pot.x - 60 + i * 24;
+      let by = pot.y - 32 - abs(sin(bubbleTimer + i * 0.9)) * 26;
+      let br = 6 + sin(bubbleTimer * 2 + i) * 3;
       circle(bx, by, br);
     }
   }
