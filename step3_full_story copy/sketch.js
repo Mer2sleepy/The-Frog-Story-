@@ -260,39 +260,6 @@ function preload() {
     'THE END, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/stars_01.jpg', tempI);
   consequences[tempI] = [1];
-
-  // page 18
-  // (1 → 19), or(2 → 21).
-  tempI = 18;
-  pageTexts[tempI] =
-    'Noticing the gaze upon them, the bashful kites wheeled shyly and made for the alley’s gentle wind.';
-  choicesTexts[tempI] =
-    'If you wish to know what they did next, press [1];\nif it’s immaterial, press [2];\nTo go back, press [b]';
-  consequences[tempI] = [19, 21];
-
-  // page 19
-  // Ask for a sequel (1 → 20), or finish (2 → 21).
-  tempI = 19;
-  pageTexts[tempI] =
-    'They slipped back through the window, wrapped their strings like scarves, and folded themselves to sleep once more.';
-  choicesTexts[tempI] =
-    'If you wish to know the sequel, press [1];\nif not, press [2];\nTo go back, press [b]';
-  safeLoadImage('./assets/kite_01.jpg', tempI);
-  consequences[tempI] = [20, 21];
-
-  // page 20
-  // Ending: key 1 returns to page 1, not title page 0.
-  tempI = 20;
-  pageTexts[tempI] = 'There is no sequel. The night is finished. Finished!';
-  choicesTexts[tempI] = 'To go back to the start, press [1]';
-  consequences[tempI] = [1];
-
-  // page 21
-  // Alternative ending: key 1 also returns to page 1.
-  tempI = 21;
-  pageTexts[tempI] = 'your sister died and became tree forever. Ended!';
-  choicesTexts[tempI] = 'To return to the start, press [1]';
-  consequences[tempI] = [1];
   assetsLoaded = true;
 }
 
