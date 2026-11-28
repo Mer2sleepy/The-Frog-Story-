@@ -4,7 +4,7 @@
 // arrays (aka "model")
 
 //testing agaain in the thingy!
-
+// all the code for the book and the cooking pot are found from google and google gemini, used to get the code and helped put in the main code. 
 
 
 
