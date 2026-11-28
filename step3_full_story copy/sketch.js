@@ -245,7 +245,7 @@ function preload() {
   // (1 → 17)
   tempI = 16;
   pageTexts[tempI] =
-    'You walk back home with all the ingredients and made the magic cake and you save your sister!!!!';
+    'You walk back home with all the ingredients and made the magic cake for your sister. ';
   choicesTexts[tempI] =
     'we win , press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/lighthouse_02.jpg', tempI);
@@ -255,7 +255,7 @@ function preload() {
   // (1 → 1)
   tempI = 17;
   pageTexts[tempI] =
-    'THE END!!! (really???? NO there is other mission you will be going.....).';
+    'You successfully saved your sister from being a tree.';
   choicesTexts[tempI] =
     'THE END, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/stars_01.jpg', tempI);
@@ -601,8 +601,8 @@ function mouseReleased() {
 
 function windowResized() {
   resizeCanvas(windowWidth, windowHeight);
-  bookX = width * 0.78;
-  bookY = height * 0.55;
+  bookX = width * 0.88;
+  bookY = height * 0.30;
   updateCookingPositions();
 }
 
@@ -807,26 +807,26 @@ function drawClosedBook() {
   noStroke();
 
   // Soft glow behind the book
-  drawingContext.shadowBlur = 30;
+  drawingContext.shadowBlur = 25;
   drawingContext.shadowColor = 'rgba(255, 220, 120, 0.85)';
   fill(90, 45, 20);
-  rect(bookX, bookY, 130, 170, 10);
+  rect(bookX, bookY, 105, 135, 9);
 
   // Cover and spine
   drawingContext.shadowBlur = 0;
   fill(155, 95, 35);
-  rect(bookX, bookY, 120, 160, 8);
+  rect(bookX, bookY, 96, 128, 7);
   fill(95, 45, 20);
-  rect(bookX - 52, bookY, 16, 160, 8);
+  rect(bookX - 42, bookY, 13, 128, 7);
 
   // Magical symbol
   fill(255, 215, 90);
   textAlign(CENTER, CENTER);
-  textSize(52);
-  text('✦', bookX + 8, bookY);
+  textSize(42);
+  text('✦', bookX + 6, bookY);
 
   // Hint
-  textSize(18);
+  textSize(16);
   fill(255);
   text('Click to open', bookX, bookY + 125);
   pop();
