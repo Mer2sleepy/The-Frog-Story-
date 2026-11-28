@@ -27,15 +27,18 @@ const spritePages = [1];
 const spriteSize = 80;
 let pageForegroundImages = [];
 
+//=========Code for dialogue on page 2===========
+
 
 let currentPageIndex = 0;
-
-
-//*below, in constant sprite pages, the numbers represent the pg numbers
-//*meaning, that if you add a comma, and another number, it would add where it is
-
-
-
+const extendedString = [
+  'Sister: Hi y/n, *cough* *cough*',
+  'Frog: holy moly bro, what happened???',
+  'Sister: I got bitten by a snake',
+  'Frog: uh oh',
+];
+let index = 0;
+let currentCharacter = 0;
 let previousPageIndex = 0;
 
 // MAGICAL BOOK VARIABLES
@@ -111,6 +114,7 @@ function preload() {
     'find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]';
   safeLoadImage('./assets/frog.1.jpg', tempI);
   consequences[tempI] = [3, 4];
+
 
   // page 3
   // Choose constellations (1 → 2)
@@ -268,6 +272,7 @@ function preload() {
 // pageTextHeight uses windowWidth, so vertical spacing also depends on window width.
 function displayCurrentPage() {
 
+
   let leftMargin = 100;
   let topMargin = leftMargin;
   let contentWidth = windowWidth - leftMargin * 2;
@@ -296,7 +301,6 @@ function displayCurrentPage() {
     image(pageForegroundImages[currentPageIndex], width / 2 - 20, height - 670, 870, 200);
   }
 
-
 // Draw the story with a window-scaled font, then choices at a fixed size of 20,
 // and finally the current page index near the bottom as a navigation reference.
   fill(255);
@@ -323,8 +327,14 @@ function displayCurrentPage() {
 
 
  text(currentPageIndex, pageNumX, pageNumY);
+ 
+ 
+ 
  //Meredith: I used a moving sprite code I found online, and tried to modify it here
  //I used a lot of googling to try and integrate it. 
+
+
+
 
 if (spritePages.includes(currentPageIndex)) {
   drawPlayerSprite(); 
@@ -552,6 +562,17 @@ function mousePressed() {
     return;
   }
 
+    if (currentPageIndex === 2) {
+    const line = extendedString[index];
+    if (currentCharacter < line.length) {
+      currentCharacter = line.length;
+    } else {
+      index = (index + 1) % extendedString.length;
+      currentCharacter = 0;
+    }
+    return;
+  }
+
   // Page 16: Cooking Pot Mini-Game
   if (currentPageIndex === cookingPageIndex) {
     cookingMousePressed();
@@ -682,6 +703,23 @@ function displayCurrentPage() {
   );
 
   text(currentPageIndex, pageNumX, pageNumY);
+
+  if (currentPageIndex === 2) {
+    const line = extendedString[index];
+    currentCharacter = min(currentCharacter + 0.5, line.length);
+
+    image(pageForegroundImages[1], width / 2, height - 100, 400, 100);
+    fill(45, 35, 25);
+    textAlign(LEFT, TOP);
+    textSize(15);
+    text(
+      line.substring(0, floor(currentCharacter)),
+      width / 2 - 150,
+      height - 125,
+      300,
+      75
+    );
+  }
 
   if (spritePages.includes(currentPageIndex)) {
     drawPlayerSprite();
