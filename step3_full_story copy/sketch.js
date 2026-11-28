@@ -86,6 +86,7 @@ function preload() {
   let tempI = 0;
   pageTexts[tempI] = 'THE FROG STORY!!!' ;
   choicesTexts[tempI] = 'To begin, press 1';
+  safeLoadImage('./assets/sleep.jpg', tempI);
   consequences[tempI] = [1];
 
   // page 1
