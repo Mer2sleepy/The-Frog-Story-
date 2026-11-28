@@ -855,5 +855,288 @@ function mousePressed() {
       charX = 100;
       scene = "choice";
     }
+
+    Waveform for fairy tree////
+    function mousePressed() {
+  if (currentPageIndex === 8) {
+    let song;
+let fft;
+let particles = [];
+let img;
+
+function setup() {
+  createCanvas(windowWidth, windowHeight);
+
+  angleMode(DEGREES);
+  imageMode(CENTER);
+  rectMode(CENTER);
+
+  // FFT analyses the audio signal.
+  fft = new p5.FFT(512);
+
+  // Load the audio and connect it to the FFT.
+  loadSound("./audio/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3").then((loadedSound) => {
+    song = loadedSound;
+    song.connect(fft);
+    console.log("audio loaded");
+  });
+
+  // Load the background image.
+  loadImage(
+"Untitled951_20261127204226.PNG",
+    (loadedImage) => {
+      img = loadedImage;
+      img.filter(BLUR, 1);
+    }
+  );
+}
+
+function draw() {
+  background(0);
+  translate(width / 2, height / 2);
+
+  // Get the waveform and frequency spectrum.
+  let wave = fft.waveform();
+  let spectrum = fft.analyze();
+
+  // Measure the low frequencies from 20–200 Hz.
+  let amp = getEnergy(spectrum, 20, 200);
+      // console.log(amp);
+
+
+  // Shake the image when the low frequencies are strong.
+  push();
+
+  if (amp > 5) {
+    rotate(random(-1, 1));
+  }
+
+  if (img) {
+    image(img, 0, 0, width + 100, height + 100);
+  }
+
+  pop();
+
+  // Darken the background slightly.
+  fill(20, 120);
+  noStroke();
+  rect(0, 0, width, height);
+
+  // Draw the waveform around both sides of a circle.
+  stroke(255,204,102);
+  strokeWeight(3);
+  noFill();
+
+  // Draw the waveform twice.
+
+  // t will have two values:
+  // first loop:  t = -1
+  // second loop: t = 1
+  //
+  // This allows us to draw one half of the waveform,
+  // then mirror it onto the other side of the circle.
+  for (let t = -1; t <= 1; t += 2) {
+
+    beginShape();
+    // Draw 180 degrees of the circular waveform.
+    for (let i = 0; i <= 180; i += 0.5) {
+
+      // Choose a sample from the waveform.
+      // i goes from 0–180, but the waveform array
+      // may contain hundreds of samples.
+      // map() converts our angle into an array position.
+      let index = floor(
+        map(i, 0, 180, 0, wave.length - 1)
+      );
+
+      // Audio amplitude controls the radius.
+      // Convert the waveform amplitude into a radius.
+      // Quiet/negative waveform values move closer
+      // to the centre and positive values move further out.
+      let r = map(
+        wave[index],
+        -1,
+        1,
+        90,
+        350
+      );
+
+      // Convert radius and angle into x/y coordinates.
+      //
+      // t is the important part here:
+      //
+      // When t = 1:
+      // x = r * sin(i)
+      // This draws one side of the circle.
+      //
+      // When t = -1:
+      // x = r * sin(i) * -1
+      // The x coordinate becomes negative,
+      // which mirrors the shape onto the other side.
+      //
+      // y stays the same, so we are only flipping horizontally.
+      let x = r * sin(i) * t;
+      let y = r * cos(i);
+
+      vertex(x, y);
+    }
+
+    endShape();
+  }
+
+
+  // Creates a new particle and adds it to the particles array.
+  particles.push(new Particle());
+
+  // Update and draw all particles.
+  // Start at the last particle
+  // Keep going until we reach particle 0
+  for (let i = particles.length - 1; i >= 0; i--) {
+
+    // If particles are withing the canvas
+    if (!particles[i].edges()) {
+
+      // Strong bass makes particles move faster.
+      particles[i].update(amp > 180); // move it
+      particles[i].show(); // draw it
+
+    } else {
+      // If particles are not withing the canvas
+      // Remove particles that leave the screen.
+      particles.splice(i, 1);
+      
+      // splice() removes a particle from the array.
+      // If we loop forwards and remove an item, all the particles after it 
+      // immediately shift down one index. That can cause us to accidentally 
+      // skip a particle.
+    }
+  }
+}
+
+
+// Click to play or pause.
+function mousePressed() {
+
+  if (!song) return;
+
+  if (song.isPlaying()) {
+    song.pause();
+  } else {
+    song.play();
+  }
+}
+
+
+// Find the average energy in a frequency range.
+// measures the average energy between low Hz and high Hz values
+function getEnergy(spectrum, lowHz, highHz) {
+
+  let nyquist = getAudioContext().sampleRate / 2;
+
+  let start = floor(
+    map(lowHz, 0, nyquist, 0, spectrum.length)
+  );
+
+  let end = floor(
+    map(highHz, 0, nyquist, 0, spectrum.length)
+  );
+
+  let total = 0;
+
+  for (let i = start; i <= end; i++) {
+    total += spectrum[i];
+  }
+
+  // Convert the current 0–1 spectrum range to 0–255.
+  return (total / (end - start + 1)) * 255;
+}
+
+
+class Particle {
+
+  // So each particle stores three important things:
+  // Position — where am I? = this.pos
+  // Velocity — how fast and in what direction am I moving? = this.vel
+  // Acceleration — how is my velocity changing? = this.acc
+
+  // constructor() runs whenever we create a new Particle.
+  constructor() {
+
+    // Start at a random position around the centre.
+    // mult(250) moves its starting position 250 pixels out.
+    this.pos = p5.Vector.random2D().mult(250);
+
+    // Start with no movement.
+    this.vel = createVector(0, 0);
+
+    // Acceleration points away from the centre.
+    // This gradually increases the particle's speed.
+    this.acc = this.pos.copy().mult(
+      random(0.00001, 0.0001)
+    );
+
+    // Give each particle a slightly different size.
+    this.w = random(3, 5);
+
+    this.color = [
+      random(114, 209),
+      random(255, 229, 145),
+      random(255, 196, 0)
+    ];
+  }
+
+
+  update(bassHit) {
+
+    // Add the acceleration vector to the velocity vector.
+    // Because this happens every frame, the particle
+    // gradually moves faster in its current direction
+    this.vel.add(this.acc); // acceleration changes velocity
+
+    
+    // Add the velocity to the particle's current position.
+    // This is what actually moves the particle on screen.
+    this.pos.add(this.vel); // velocity changes position
+
+    // Move farther when the bass is strong.
+    // bassHit is a Boolean value:
+    // true  = the bass is above our threshold
+    // false = the bass is below our threshold
+    if (bassHit) {
+
+      // These three extra additions mean that during a
+      // bass hit the particle moves much farther during
+      // this particular animation frame.
+      this.pos.add(this.vel);
+      this.pos.add(this.vel);
+      this.pos.add(this.vel);
+    }
+  }
+
+
+  // Check whether the particle has left the canvas.
+  // If so, we remove the partcile with .splice
+  edges() {
+
+    return (
+      this.pos.x < -width / 2 ||
+      this.pos.x > width / 2 ||
+      this.pos.y < -height / 2 ||
+      this.pos.y > height / 2
+    );
+  }
+
+
+  show() {
+    noStroke();
+    fill(this.color);
+    ellipse(this.pos.x, this.pos.y, this.w);
+  }
+}
+
+
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+}
   }
 }
