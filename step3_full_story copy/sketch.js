@@ -176,7 +176,7 @@ function preload() {
     'Now you arrived at the fairy tree house and want to get some fairy dust so you and the fiary had a conversation.';
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
-  safeLoadImage('./assets/kites_02.jpg', tempI);
+  safeLoadImage('./assets/comicfairy.jpg', tempI);
   consequences[tempI] = [11, 12];
 
   // page 9
