@@ -472,7 +472,14 @@ function mousePressed() {
     }
     return;
   }
-
+  if (currentPageIndex === 8) {
+    if (song && song.isPlaying()) {
+      song.pause();
+    } else if (song) {
+      song.play();
+    }
+    return;
+  }
   // Page 16: Cooking Pot Mini-Game
   if (currentPageIndex === cookingPageIndex) {
     cookingMousePressed();
