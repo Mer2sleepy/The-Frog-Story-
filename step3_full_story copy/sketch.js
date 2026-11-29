@@ -463,7 +463,14 @@ function draw() {
     drawCookingUI();
 
   }
-
+// Show Catch It Jay mini-game on its assigned page
+  if (currentPageIndex === catchGamePageIndex) {
+    drawCatchGame();
+  } else if (catchGameActive) {
+    // Automatically stop mini-game music when leaving the page
+    if (catchMusicStart) catchMusicStart.stop();
+    catchGameActive = false;
+  }
   
 }
 
