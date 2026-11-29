@@ -189,6 +189,8 @@ function preload() {
   // page 8
   // (1 → 11), or (2 → 12)
   tempI = 9;
+  pageTexts[tempI] = 
+    'Your fairy text here';
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
   safeLoadImage('./assets/comicfairy.jpg', tempI);
