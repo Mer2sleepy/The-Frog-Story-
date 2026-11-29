@@ -646,11 +646,26 @@ function keyPressed() {
   }
 
   // Go back to the previous page
-  if (key === 'b' || key === 'B') {
-    currentPageIndex = previousPageIndex;
-    bookOpened = false;
+ // Go back to the previous page
+if (key === 'b' || key === 'B') {
+  currentPageIndex = previousPageIndex;
+  bookOpened = false;
+
+  // Handle waveform music on page 8
+  if (currentPageIndex === 8) {
+    if (song && !song.isPlaying()) {
+      song.play();
+    }
+  } else {
+    if (song && song.isPlaying()) {
+      song.stop();
+    }
+
     playSceneAudio(currentPageIndex);
-    return;
+  }
+
+  return;
+}
 
 
   }
