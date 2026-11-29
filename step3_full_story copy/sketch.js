@@ -706,7 +706,6 @@ if (currentPageIndex === 7 && key === '1' && typeof window.startMantoadBattle ==
     bookOpened = false;
     playSceneAudio(currentPageIndex);
     return;
-        if (document.getElementById("game").style.display === "block") return;
   }
 
   let consequencesCurrentPage = consequences[currentPageIndex];
