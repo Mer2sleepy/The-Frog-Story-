@@ -1225,7 +1225,7 @@ function draw() {
   push();
 
   if (amp > 5) {
-    rotate(random(-1, 1));
+   rotate(radians(random(-1, 1)));
   }
 
   if (img) {
