@@ -1329,20 +1329,7 @@ function draw() {
     }
   }
 }
-
-
-// Click to play or pause.
-function mousePressed() {
-
-  if (!song) return;
-
-  if (song.isPlaying()) {
-    song.pause();
-  } else {
-    song.play();
-  }
-}
-
+ pop();
 
 // Find the average energy in a frequency range.
 // measures the average energy between low Hz and high Hz values
