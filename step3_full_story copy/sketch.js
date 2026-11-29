@@ -556,14 +556,17 @@ function displayCurrentPage() {
   let pageNumX = windowWidth / 2;
   let pageNumY = windowHeight * 0.95;
 
-  background(0);
-  if (typeof pageImages[currentPageIndex] !== 'undefined') {
-    push();
-    imageMode(CORNER);
-    image(pageImages[currentPageIndex], 0, 0, windowWidth, windowHeight);
-    pop();
+   if (currentPageIndex === 8) {
+    drawWaveformScene();
+  } else {
+    background(0);
+    if (typeof pageImages[currentPageIndex] !== 'undefined') {
+      push();
+      imageMode(CORNER);
+      image(pageImages[currentPageIndex], 0, 0, windowWidth, windowHeight);
+      pop();
+    }
   }
-
   if (pageForegroundImages[currentPageIndex]) {
     push();
     imageMode(CENTER);
