@@ -1292,8 +1292,8 @@ function draw() {
       // which mirrors the shape onto the other side.
       //
       // y stays the same, so we are only flipping horizontally.
-      let x = r * sin(i) * t;
-      let y = r * cos(i);
+      let x = r * sin(radians(i)) * t;
+      let y = r * cos(radians(i));
 
       vertex(x, y);
     }
