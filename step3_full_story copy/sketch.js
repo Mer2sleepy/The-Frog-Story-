@@ -1141,27 +1141,3 @@ function cookingMouseReleased() {
 
   draggedItem = null;
 }
-
-/// code for gif page 3
-let currentPageIndex = 3;
-let vid; //variable for video
-
-function preload() {
-    //createVideo is an HTML DOM element that loads a video. We     then assign it to a variable
-    vid = createVideo('assets/ezgif-4a6cde56a7fb30d4.mp4'); 
-}
-
-function setup() {
-  createCanvas(500, 350);
-  background(100);
-  vid.hide(); //hides the DOM element
-  // vid.play(); //plays video once
-  vid.loop(); //sets video to loop
-}
-
-function draw() {
-  background("black");
-  
-  //uses the image function to paint video to canvas
-  image(vid,1,2,500,350);
-}
