@@ -631,7 +631,6 @@ function windowResized() {
   updateCookingPositions();
 }
 
-function keyPressed() {
   // Stop navigation while the magical book is open
   if (bookOpened === true) {
     return;
