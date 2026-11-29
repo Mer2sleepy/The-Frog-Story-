@@ -63,6 +63,16 @@ let cookedDish = null;
 let dishDescription = "";
 let bubbleTimer = 0;
 
+// CATCH IT JAY MINI-GAME VARIABLES (Page 10)
+let catchGamePageIndex = 10; // <-- Change this number to whichever page you want!
+let jayImg, mpcImg, logoImg, electribeImg, mpcOneImg, catchBg;
+let catchMusicStart, catchHitSound, catchDropSound, catchE2Sound, catchSnareSound;
+let fallingObjects = new Set();
+let goodObjects = [];
+let catchPoints = 0;
+let jay;
+let catchGameActive = false;
+
 // Loads images safely so missing files never freeze the screen on "Loading..."
 function safeLoadImage(path, index) {
   loadImage(
