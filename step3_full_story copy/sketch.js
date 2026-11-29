@@ -63,6 +63,16 @@ let cookedDish = null;
 let dishDescription = "";
 let bubbleTimer = 0;
 
+// CATCH IT JAY MINI-GAME VARIABLES (Page 10)
+let catchGamePageIndex = 10; // <-- Change this number to whichever page you want!
+let jayImg, mpcImg, logoImg, electribeImg, mpcOneImg, catchBg;
+let catchMusicStart, catchHitSound, catchDropSound, catchE2Sound, catchSnareSound;
+let fallingObjects = new Set();
+let goodObjects = [];
+let catchPoints = 0;
+let jay;
+let catchGameActive = false;
+
 // Loads images safely so missing files never freeze the screen on "Loading..."
 function safeLoadImage(path, index) {
   loadImage(
@@ -286,7 +296,20 @@ function preload() {
 
   // Load waveform audio
  // song = loadSound('./assets/audio/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3');
+// Load Catch It Jay mini-game images
+  jayImg = loadImage('./assets/FrogJumpingGIFbyPlayKids-ezgif.com-remove-background.gif');
+  mpcImg = loadImage('./assets/images.png');
+  logoImg = loadImage('./assets/349a68cde6bef2b0a1f066a6fd42531b.jpg');
+  electribeImg = loadImage('./assets/764601ba612ba68fbeb6aaac80a7f453.jpg');
+  mpcOneImg = loadImage('./assets/8b0ea9931e94a13d860f3373c0918adc.jpg');
+  catchBg = loadImage('./assets/mountain_PNG16.png');
 
+  // Load Catch It Jay mini-game audio
+  catchMusicStart = createAudio('./assets/audio/dirty diana but i added a guitar solo — clip 2_59–3_14.mp3');
+  catchHitSound = createAudio('./assets/audio/bitcrushed-drums_100bpm_[cut_0sec] (1).mp3');
+  catchDropSound = createAudio('./assets/audio/92902c32-b6a7-419b-bf9f-fda29260c11c.wav');
+  catchE2Sound = createAudio('./assets/audio/92902c32-b6a7-419b-bf9f-fda29260c11c.wav');
+  catchSnareSound = createAudio('./assets/audio/92902c32-b6a7-419b-bf9f-fda29260c11c.wav');
   // Load waveform background image
   img = loadImage('./assets/Untitled951_20261127204226.PNG');
 
@@ -365,7 +388,7 @@ img.filter(BLUR, 1);
 
   // Create the Page 16 ingredients once the canvas has a size.
   setupCookingPot();
-
+setupCatchGame();
 
 
   // build audio objects
