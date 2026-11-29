@@ -1208,9 +1208,11 @@ function setup() {
   );
 }
 
-function draw() {
+function drawWaveformScene() {
   background(0);
+    push();
   translate(width / 2, height / 2);
+  rectMode(CENTER);
 
   // Get the waveform and frequency spectrum.
   let wave = fft.waveform();
