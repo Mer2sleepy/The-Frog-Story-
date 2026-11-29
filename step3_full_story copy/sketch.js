@@ -1152,7 +1152,6 @@ function preload() {
 }
 
 function setup() {
-  createCanvas(500, 350);
   background(100);
   vid.hide(); //hides the DOM element
   // vid.play(); //plays video once
