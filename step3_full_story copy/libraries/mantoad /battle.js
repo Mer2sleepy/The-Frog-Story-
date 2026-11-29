@@ -63,7 +63,7 @@ export function makeBattle(p) {
       spriteRef: null,
     },
     npcPokemon: makePokemon(
-      "tis",
+      "MANTIS",
       //top is starting position 
       600,
       310,
@@ -184,13 +184,13 @@ export function makeBattle(p) {
           this.currentState = states.introNpc;
           this.dialogBox.clearText();
           this.dialogBox.displayText(
-            `He sends out a ${this.npcPokemon.name} !`,
+            ` ${this.npcPokemon.name} !`,
             async () => {
               this.currentState = states.introNpcPokemon;
               await new Promise((resolve) => setTimeout(resolve, 1000));
               this.dialogBox.clearText();
               this.dialogBox.displayText(
-                `Go! ${this.playerPokemon.name} !`,
+                `FIGHTTT ${this.playerPokemon.name} !`,
                 async () => {
                   this.currentState = states.introPlayerPokemon;
                   await new Promise((resolve) => setTimeout(resolve, 1000));

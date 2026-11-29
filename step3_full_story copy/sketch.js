@@ -21,6 +21,8 @@ let img;
 // declare global var
 // to represent current page number (aka "state")
 
+
+//==========code for sprite ================
 let spritesheet; 
 let player1Sprites = [];
 let direction1 = 0
