@@ -681,6 +681,10 @@ function keyPressed() {
   if (bookOpened === true) {
     return;
   }
+    if (currentPageIndex === cookingPageIndex && (key === 'r' || key === 'R')) {
+    setupCookingPot();
+    return;
+  }
 
 if (currentPageIndex === 7 && key === '1' && typeof window.startMantoadBattle === 'function') {
     const battleLayer = document.getElementById('game');
