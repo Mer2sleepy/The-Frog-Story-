@@ -461,6 +461,12 @@ let pageAudio = {};
 function setup() {
   createCanvas(windowWidth, windowHeight);
   background(0);
+  // Initialize the waveform audio analyzer
+fft = new p5.FFT(512);
+fft.setInput(song);
+
+// Blur the waveform background image
+img.filter(BLUR, 1);
 
   if (spritesheet && spritesheet.width > 0 && spritesheet.height > 0) {
     const frameWidth = spritesheet.width / 12;
