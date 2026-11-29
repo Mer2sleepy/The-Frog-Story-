@@ -1365,7 +1365,7 @@ function getEnergy(spectrum, lowHz, highHz) {
   }
 
   // Convert the current 0–1 spectrum range to 0–255.
-  return (total / (end - start + 1)) * 255;
+  return (total / (end - start + 1);
 }
 
 
