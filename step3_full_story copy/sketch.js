@@ -310,14 +310,19 @@ function displayCurrentPage() {
 // Unlike stage 2, this display uses background(image) without the blur filter.
 // Pages without an assigned image explicitly clear to black.
   // background image or solid
+// Background and waveform scene
+if (currentPageIndex === 8) {
+  drawWaveformScene();
+} else {
   background(0);
+
   if (typeof pageImages[currentPageIndex] !== 'undefined') {
-   push();
-   imageMode(CORNER);
-   //draws the image to the canvas...
-   image(pageImages[currentPageIndex], 0, 0, windowWidth, windowHeight);
+    push();
+    imageMode(CORNER);
+    image(pageImages[currentPageIndex], 0, 0, windowWidth, windowHeight);
     pop();
   }
+}
 
   if (pageForegroundImages[currentPageIndex]) {
     push();
