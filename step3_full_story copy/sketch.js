@@ -288,7 +288,6 @@ function preload() {
 
   assetsLoaded = true;
 }
-}
 
 
 // Styling for the page layout
