@@ -58,7 +58,7 @@ export function makeBattle(p) {
     dialogBox: makeDialogBox(p, 0, 288),
     currentState: "default",
     npc: {
-      x: 270,
+      x: 220,
       y: 18,
       spriteRef: null,
     },
@@ -70,24 +70,24 @@ export function makeBattle(p) {
       20,
       100,
       [
-        { name: "TACKLE", power: 10 },
-        { name: "RAZOR LEAF", power: 55 },
-        { name: "TAKE DOWN", power: 45 },
-        { name: "POWER WHIP", power: 50 },
+        { name: "SLASH", power: 10 },
+        { name: "REALLY BIG SLASH", power: 21 },
+        { name: "SUPER MANTIS SLASH", power: 40 },
+        { name: "BIG SLASH", power: 12 },
       ],
       makeDataBox(-300, 40, 15, 30, 118, 40)
     ),
     playerPokemon: makePokemon(
-      "BLASTOISE",
+      "TOAD",
       -170,
       20,
       128,
       100,
       [
-        { name: "TACKLE", power: 10 },
-        { name: "HYDRO PUMP", power: 50 },
-        { name: "HYDRO CANNON", power: 45 },
-        { name: "WATER GUN", power: 50 },
+        { name: "MEASURING CUP", power: 40 },
+        { name: "CUPCAKE PAN", power: 15 },
+        { name: "WHISK", power: 25 },
+        { name: "IRON ROLLER", power: 30 },
       ],
       makeDataBox(510, 220, 38, 30, 136, 40)
     ),
@@ -340,7 +340,7 @@ export function makeBattle(p) {
         if (this.npcPokemon.isFainted) {
           this.dialogBox.clearText();
           this.dialogBox.displayText(
-            `${this.npcPokemon.name} fainted ! You won !`
+            `${this.npcPokemon.name} fainted ! YOU BEAT THE MANTIS !`
           );
           this.currentState = states.winnerDeclared;
           return;
@@ -349,7 +349,7 @@ export function makeBattle(p) {
         if (this.playerPokemon.isFainted) {
           this.dialogBox.clearText();
           this.dialogBox.displayText(
-            `${this.playerPokemon.name} fainted ! You lost !`
+            `${this.playerPokemon.name} fainted ! You DIED !`
           );
           this.currentState = states.winnerDeclared;
         }

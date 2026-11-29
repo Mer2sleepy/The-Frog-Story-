@@ -535,7 +535,7 @@ function displayCurrentPage() {
   if (pageForegroundImages[currentPageIndex]) {
     push();
     imageMode(CENTER);
-    image(pageForegroundImages[currentPageIndex], width / 2 - 20, height - 670, 870, 200);
+    image(pageForegroundImages[currentPageIndex], width / 2 - 20, height - 660, 1400, 190);
     pop();
   }
 
@@ -580,6 +580,7 @@ function displayCurrentPage() {
     image(pageForegroundImages[1], width / 2, height - 100, 400, 100);
     fill(45, 35, 25);
     textAlign(LEFT, TOP);
+    
     textSize(15);
     text(
       line.substring(0, floor(currentCharacter)),
