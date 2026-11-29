@@ -171,10 +171,19 @@ function preload() {
   safeLoadImage('./assets/mantis.jpg', tempI);
   consequences[tempI] = [10];
 
-
+  // page 8
+  // Change color again (1 → 7), or accept indigo (2 → 10): a deliberate loop.
+  tempI = 8;
+  pageTexts[tempI] =
+    'Now you arrived at the fairy tree house.';
+  choicesTexts[tempI] =
+    'knock on the door, press [1];\n just walk in, press 2 [2];\nTo go back, press [b]';
+  safeLoadImage('./assets/kites_02.jpg', tempI);
+  consequences[tempI] = [11, 12];
+  
   // page 8
   // (1 → 11), or (2 → 12)
-  tempI = 8;
+  tempI = 9;
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
   safeLoadImage('./assets/comicfairy.jpg', tempI);
@@ -182,7 +191,7 @@ function preload() {
 
   // page 9
   // (1 → 13)
-  tempI = 9;
+  tempI = 10;
   pageTexts[tempI] =
     'You walk up and arrive to the highest point of the mountain and a sudden lighting came and you got the lighting, YEAH!! ';
   choicesTexts[tempI] =
@@ -192,7 +201,7 @@ function preload() {
 
   // page 10
   // (1 → 5)
-  tempI = 10;
+  tempI = 11;
   pageTexts[tempI] =
     'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
   choicesTexts[tempI] =
@@ -202,7 +211,7 @@ function preload() {
 
   // page 11
   // (1 → 8).
-  tempI = 11;
+  tempI = 12;
   pageTexts[tempI] =
     'You asked the fairy again but the fairy refused and fairy killed you and you DIED!!!!';
   choicesTexts[tempI] =
@@ -212,7 +221,7 @@ function preload() {
 
   // page 12
   // (1 → 5)
-  tempI = 12;
+  tempI = 13;
   pageTexts[tempI] =
     "'You started to beat up the fairy and you win and got the fairy dust. '";
   choicesTexts[tempI] =
@@ -221,7 +230,7 @@ function preload() {
 
   // page 13
   // (1 → 14), or (2 → 15).
-  tempI = 13;
+  tempI = 14;
   pageTexts[tempI] =
     "'You got all your materials and started to walk back home but suddenly you saw a big ugly toad standing in front and said thank you for helping and got all those ingredients so i can make a magic bond and the world will be mine.'";
   choicesTexts[tempI] =
@@ -230,7 +239,7 @@ function preload() {
 
   // page 14
   // (1 → 16).
-  tempI = 14;
+  tempI = 15;
   pageTexts[tempI] =
     "'You now beat up with the toad, you not only need to save your sister but also the world. YOU WON!!!!'";
   choicesTexts[tempI] =
@@ -239,7 +248,7 @@ function preload() {
 
   // page 15
   // (1 → 13)
-  tempI = 15;
+  tempI = 16;
   pageTexts[tempI] =
     "'You got killed and the toad got the ingredients and made the magic bond. The world is doomed. your sister became a tree and died.";
   choicesTexts[tempI] =
@@ -248,7 +257,7 @@ function preload() {
 
   // page 16
   // (1 → 17)
-  tempI = 16;
+  tempI = 17;
   pageTexts[tempI] =
     'You walk back home with all the ingredients and made the magic cake for your sister. ';
   choicesTexts[tempI] =
@@ -258,7 +267,7 @@ function preload() {
 
   // page 17
   // (1 → 1)
-  tempI = 17;
+  tempI = 18;
   pageTexts[tempI] =
     'You successfully saved your sister from being a tree.';
   choicesTexts[tempI] =
