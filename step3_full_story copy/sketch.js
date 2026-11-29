@@ -691,6 +691,9 @@ if (currentPageIndex === 7 && key === '1' && typeof window.startMantoadBattle ==
   ) {
     previousPageIndex = currentPageIndex;
     currentPageIndex = consequencesCurrentPage[consequencesIndex];
+        if (currentPageIndex === cookingPageIndex) {
+      setupCookingPot();
+    }
     bookOpened = false;
     playSceneAudio(currentPageIndex);
   }
