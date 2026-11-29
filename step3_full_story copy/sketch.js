@@ -1141,6 +1141,8 @@ function cookingMouseReleased() {
 
   draggedItem = null;
 }
+
+/// code for gif page 3
 let currentPageIndex = 3;
 let vid; //variable for video
 
