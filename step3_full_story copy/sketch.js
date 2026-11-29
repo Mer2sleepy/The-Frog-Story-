@@ -175,6 +175,7 @@ function preload() {
     'You walk in and saw a big mantis who is sleeping and you need to get the mantis arm for the cake recipe, so you need to fight the mantis to get the arm';
   choicesTexts[tempI] =
     "fight, press [1];\nTo go back, press [b]";
+    safeLoadImage('./assets/sleepman.gif', tempI);
   consequences[tempI] = [11];
 
   // page 8
@@ -309,7 +310,7 @@ const pageAudioSrc = {
   4: './assets/audio/p4_kites_sleeping.mp3',
   5: './assets/audio/p5_seldom_dream.mp3',
   6: './assets/audio/p6_dreaming.mp3',
-  7: './assets/audio/p7_ribbons.mp3',
+  7: './assets/audio/MantisSle.mp3',
   8: './assets/audio/p8_indigo_ribbons.mp3',
   9: './assets/audio/p9_silver_seams.mp3',
   10: './assets/audio/p10_shared_dream.mp3',
@@ -324,7 +325,8 @@ const pageAudioSrc = {
   19: './assets/audio/p19_back_home.mp3',
   20: './assets/audio/p20_no_sequel.mp3',
   21: './assets/audio/p21_ended.mp3',
-  1000:'./assets/audio/AE1 - Mysterious Age ~ Dark Ruins.mp3'
+  //dont change 1000, because its used for battle music
+  1000:'./assets/audio/FIGHT!!.mp3'
 };
 
 // 2) Create Audio objects (run once in setup)

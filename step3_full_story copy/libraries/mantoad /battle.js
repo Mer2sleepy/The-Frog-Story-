@@ -323,7 +323,7 @@ export function makeBattle(p) {
           ];
         this.dialogBox.clearText();
         this.dialogBox.displayText(
-          `The foe's ${this.npcPokemon.name} used ${this.npcPokemon.selectedAttack.name} !`,
+          ` ${this.npcPokemon.name}  ${this.npcPokemon.selectedAttack.name} `,
           async () => {
             await this.dealDamage(this.playerPokemon, this.npcPokemon);
             if (this.currentState !== states.battleEnd) {
