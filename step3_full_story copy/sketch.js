@@ -89,6 +89,9 @@ function preload() {
   safeLoadImage('./assets/sleep.jpg', tempI);
   consequences[tempI] = [1];
 
+
+
+
   // page 1
   // Choose go back home (1 → 2)
   tempI = 1;
@@ -406,8 +409,8 @@ return moving;
 // These are browser HTML Audio objects, separate from the image preload mechanism.
 const pageAudioSrc = {
   0: './assets/audio/p0_title.mp3',
-  1: './assets/audio/p1_intro.mp3',
-  2: './assets/audio/Scare.mp3',
+  1: './assets/audio/Forest.mp3',
+  2: './assets/audio/ Help Me.mp3',
   3: './assets/audio/p3_constellations_prompt.mp3',
   4: './assets/audio/p4_kites_sleeping.mp3',
   5: './assets/audio/p5_seldom_dream.mp3',
