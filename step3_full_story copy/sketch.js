@@ -667,7 +667,8 @@ if (currentPageIndex === 7 && key === '1' && typeof window.startMantoadBattle ==
     return;
   }
 
-
+  const gameLayer = document.getElementById('game');
+  if (gameLayer && gameLayer.style.display === 'block') return;
   // Go back to the previous page
   if (key === 'b' || key === 'B') {
     currentPageIndex = previousPageIndex;
