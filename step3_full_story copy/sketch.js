@@ -1173,31 +1173,6 @@ function cookingMouseReleased() {
   draggedItem = null;
 }
 
-  createCanvas(windowWidth, windowHeight);
-
-  angleMode(DEGREES);
-  imageMode(CENTER);
-  rectMode(CENTER);
-
-  // FFT analyses the audio signal.
-  fft = new p5.FFT(512);
-
-  // Load the audio and connect it to the FFT.
-  loadSound("./audio/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3").then((loadedSound) => {
-    song = loadedSound;
-    song.connect(fft);
-    console.log("audio loaded");
-  });
-
-  // Load the background image.
-  loadImage(
-"Untitled951_20261127204226.PNG",
-    (loadedImage) => {
-      img = loadedImage;
-      img.filter(BLUR, 1);
-    }
-  );
-
 function drawWaveformScene() {
   background(0);
     push();
