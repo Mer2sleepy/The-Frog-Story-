@@ -153,7 +153,7 @@ function preload() {
   choicesTexts[tempI] =
     "walk left, press [1];\n walk middle, press [2];\nwalk right, press [3];To go back, press [b]";
   safeLoadImage('./assets/kite_02.jpg', tempI);
-  consequences[tempI] = [7, 8, 9];
+  consequences[tempI] = [7, 8, 10];
 
   // page 6
   // (1 → 4)
