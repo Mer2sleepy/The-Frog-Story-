@@ -127,7 +127,7 @@ function preload() {
     'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!!!!?';
   choicesTexts[tempI] =
     'Start over, press [1];\nTo go back, press [b]';
-  safeLoadImage('./assets/ezgif-4a6cde56a7fb30d4.mp4', tempI);
+  safeLoadImage('./assets/1278342_gallowjolt_graveyard-sp00k-animated-loop.gif', tempI);
   consequences[tempI] = [2];
 
   // page 4
