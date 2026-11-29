@@ -699,6 +699,13 @@ function keyPressed() {
   if (bookOpened === true) {
     return;
   }
+  // Stop Catch It Jay mini-game with ESCAPE
+if (currentPageIndex === catchGamePageIndex && keyCode === ESCAPE) {
+  if (catchMusicStart) catchMusicStart.stop();
+  catchGameActive = false;
+  alert("Thank you for playing 'Catch it Jay!");
+  return;
+}
     if (currentPageIndex === cookingPageIndex && (key === 'r' || key === 'R')) {
     setupCookingPot();
     return;
