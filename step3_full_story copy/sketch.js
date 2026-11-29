@@ -682,7 +682,7 @@ function keyPressed() {
     return;
   }
 
-  if (currentPageIndex === 7 && key === '1') {
+if (currentPageIndex === 7 && key === '1' && typeof window.startMantoadBattle === 'function') {
     const battleLayer = document.getElementById('game');
     if (battleLayer && battleLayer.style.display !== 'block') {
       battleLayer.style.display = 'block';
