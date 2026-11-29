@@ -1197,7 +1197,6 @@ function cookingMouseReleased() {
       img.filter(BLUR, 1);
     }
   );
-}
 
 function drawWaveformScene() {
   background(0);
