@@ -52,7 +52,7 @@ let bookY = 350;
 let bookOpened = false;
 
 // COOKING POT MINI-GAME VARIABLES (Page 16)
-let cookingPageIndex = 16;
+let cookingPageIndex = 17;
 let pot = { x: 0, y: 0, r: 125 };
 let ingredients = [];
 let droppedInPot = [];
