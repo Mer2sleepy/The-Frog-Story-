@@ -1173,15 +1173,6 @@ function cookingMouseReleased() {
   draggedItem = null;
 }
 
-  // Waveform for fairy tree
-    function mousePressed() {
-  if (currentPageIndex === 8) {
-    let song;
-let fft;
-let particles = [];
-let img;
-
-function setup() {
   createCanvas(windowWidth, windowHeight);
 
   angleMode(DEGREES);
