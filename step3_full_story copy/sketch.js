@@ -1152,7 +1152,6 @@ function preload() {
 }
 
 function setup() {
-  background(100);
   vid.hide(); //hides the DOM element
   // vid.play(); //plays video once
   vid.loop(); //sets video to loop
