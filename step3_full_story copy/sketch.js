@@ -681,7 +681,7 @@ function displayCurrentPage() {
     pop();
   }
 
-  fill(235, 80, 75);
+  fill(235, 8, 75);
   textAlign(LEFT, TOP);
   textSize(currentPageIndex === cookingPageIndex ? constrain(width / 42, 18, 26) : constrain(width / 35, 18, 34));
   text(
