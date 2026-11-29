@@ -520,6 +520,11 @@ function mousePressed() {
     }
     return;
   }
+  // Catch It Jay Mini-Game click
+if (currentPageIndex === catchGamePageIndex) {
+  catchGameMousePressed();
+  return;
+}
   // Page 16: Cooking Pot Mini-Game
   if (currentPageIndex === cookingPageIndex) {
     cookingMousePressed();
