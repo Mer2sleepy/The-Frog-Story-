@@ -170,10 +170,9 @@ function preload() {
   // (1 → 10)
   tempI = 7;
   pageTexts[tempI] =
-    'CONGRATULATIONS, ITEM ACQUIRED';
+    'You walk in and saw a big mantis who is sleeping and you need to get the mantis arm for the cake recipe, so you need to fight the mantis to get the arm';
   choicesTexts[tempI] =
     "fight, press [1];\nTo go back, press [b]";
-  safeLoadImage('./assets/mantis.jpg', tempI);
   consequences[tempI] = [11];
 
   // page 8
@@ -186,7 +185,7 @@ function preload() {
   safeLoadImage('./assets/kites_02.jpg', tempI);
   consequences[tempI] = [9, 9];
   
-  // page 8
+  // page 9
   // (1 → 11), or (2 → 12)
   tempI = 9;
   pageTexts[tempI] = 
@@ -196,7 +195,7 @@ function preload() {
   safeLoadImage('./assets/comicfairy.jpg', tempI);
   consequences[tempI] = [12, 13];
 
-  // page 9
+  // page 10
   // (1 → 13)
   tempI = 10;
   pageTexts[tempI] =
@@ -206,17 +205,17 @@ function preload() {
   safeLoadImage('./assets/lighthouse_01.jpg', tempI);
   consequences[tempI] = [14];
 
-  // page 10
+  // page 11
   // (1 → 5)
   tempI = 11;
   pageTexts[tempI] =
-    'You fight with the pink big mantis and sucessfully you win the mantis can got the arm, now you are going to the next path.';
+    'CONGRATULATIONS, ITEM ACQUIRED!!';
   choicesTexts[tempI] =
     'going to other paths, press [1]';
-  safeLoadImage('./assets/kites_02.jpg', tempI);
+  safeLoadImage('./assets/mantis.jpg', tempI);
   consequences[tempI] = [5];
 
-  // page 11
+  // page 12
   // (1 → 8).
   tempI = 12;
   pageTexts[tempI] =
@@ -226,7 +225,7 @@ function preload() {
   safeLoadImage('./assets/pepo21.gif', tempI);
   consequences[tempI] = [8];
 
-  // page 12
+  // page 13
   // (1 → 5)
   tempI = 13;
   pageTexts[tempI] =
@@ -235,7 +234,7 @@ function preload() {
     'going to the other paths, press [1];\nTo go back, press [b]';
   consequences[tempI] = [5];
 
-  // page 13
+  // page 14
   // (1 → 14), or (2 → 15).
   tempI = 14;
   pageTexts[tempI] =
@@ -244,7 +243,7 @@ function preload() {
     'Fight, press [1];\nif not, press [2];\nTo go back, press [b]';
   consequences[tempI] = [15,16];
 
-  // page 14
+  // page 15
   // (1 → 16).
   tempI = 15;
   pageTexts[tempI] =
@@ -253,7 +252,7 @@ function preload() {
     'Go home, press [1];\nTo go back, press [b]';
   consequences[tempI] = [17];
 
-  // page 15
+  // page 16
   // (1 → 13)
   tempI = 16;
   pageTexts[tempI] =
@@ -262,7 +261,7 @@ function preload() {
     'start over, press [1];\nTo go back, press [b]';
   consequences[tempI] = [14];
 
-  // page 16
+  // page 17
   // (1 → 17)
   tempI = 17;
   pageTexts[tempI] =
@@ -272,7 +271,7 @@ function preload() {
   safeLoadImage('./assets/lighthouse_02.jpg', tempI);
   consequences[tempI] = [18];
 
-  // page 17
+  // page 18
   // (1 → 1)
   tempI = 18;
   pageTexts[tempI] =
@@ -410,6 +409,11 @@ function playSceneAudio(index) {
 function draw() {
   // Always draw the current story page (text, choices, background image)
   displayCurrentPage();
+
+  if (previousPageIndex === 7 && currentPageIndex === 10) {
+    currentPageIndex = 11;
+    playSceneAudio(11);
+  }
 
   // Show the magical book only on attic page (page 4)
   if (currentPageIndex === 4) {
