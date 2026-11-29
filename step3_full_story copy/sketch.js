@@ -278,8 +278,16 @@ function preload() {
   choicesTexts[tempI] =
     'THE END, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/stars_01.jpg', tempI);
-  consequences[tempI] = [1];
+   consequences[tempI] = [1];
+
+  // Load waveform audio
+  song = loadSound('./assets/audio/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3');
+
+  // Load waveform background image
+  img = loadImage('./assets/Untitled951_20261127204226.PNG');
+
   assetsLoaded = true;
+}
 }
 
 
