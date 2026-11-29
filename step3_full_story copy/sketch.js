@@ -1174,7 +1174,7 @@ function cookingMouseReleased() {
   draggedItem = null;
 }
 
-  Waveform for fairy tree////
+  // Waveform for fairy tree
     function mousePressed() {
   if (currentPageIndex === 8) {
     let song;
