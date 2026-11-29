@@ -507,50 +507,6 @@ function windowResized() {
   updateCookingPositions();
 }
 
-  // Stop navigation while the magical book is open
-  if (bookOpened === true) {
-    return;
-  }
-
-  // Reset cooking pot with R on page 16
-  if (currentPageIndex === cookingPageIndex && (key === 'r' || key === 'R')) {
-    setupCookingPot();
-    return;
-  }
-  const gameLayer = document.getElementById('game');
-  if (gameLayer && gameLayer.style.display === 'block') return;
-
-// Go back to the previous page
-if (key === 'b' || key === 'B') {
-  currentPageIndex = previousPageIndex;
-  bookOpened = false;
-  playSceneAudio(currentPageIndex);
-  return;
-  }
-
-  let consequencesCurrentPage = consequences[currentPageIndex];
-  if (!consequencesCurrentPage) {
-    return;
-  }
-
-  let userInputAsInt = parseInt(key);
-  let consequencesIndex = userInputAsInt - 1;
-
-  if (
-    Number.isInteger(userInputAsInt) &&
-    consequencesIndex >= 0 &&
-    consequencesIndex < consequencesCurrentPage.length
-  ) {
-    previousPageIndex = currentPageIndex;
-    currentPageIndex = consequencesCurrentPage[consequencesIndex];
-    if (currentPageIndex === cookingPageIndex) {
-      setupCookingPot();
-    }
-    bookOpened = false;
-    playSceneAudio(currentPageIndex);
-  }
-}
-
 // =====================================
 // STORY PAGE RENDERING & SPRITE
 // =====================================
