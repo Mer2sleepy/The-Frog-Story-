@@ -1179,8 +1179,8 @@ function drawWaveformScene() {
       // skip a particle.
     }
   }
+  pop();
 }
- pop();
 
 // Find the average energy in a frequency range.
 // measures the average energy between low Hz and high Hz values
@@ -1203,7 +1203,7 @@ function getEnergy(spectrum, lowHz, highHz) {
   }
 
   // Convert the current 0–1 spectrum range to 0–255.
-  return (total / (end - start + 1);
+  return total / (end - start + 1);
 }
 
 
