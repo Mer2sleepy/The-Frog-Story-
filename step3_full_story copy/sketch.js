@@ -174,7 +174,7 @@ function preload() {
   choicesTexts[tempI] =
     "fight, press [1];\nTo go back, press [b]";
   safeLoadImage('./assets/mantis.jpg', tempI);
-  consequences[tempI] = [10];
+  consequences[tempI] = [11];
 
   // page 8
   // Change color again (1 → 7), or accept indigo (2 → 10): a deliberate loop.
@@ -184,7 +184,7 @@ function preload() {
   choicesTexts[tempI] =
     'knock on the door, press [1];\n just walk in, press 2 [2];\nTo go back, press [b]';
   safeLoadImage('./assets/kites_02.jpg', tempI);
-  consequences[tempI] = [11, 12];
+  consequences[tempI] = [9, 9];
   
   // page 8
   // (1 → 11), or (2 → 12)
@@ -192,7 +192,7 @@ function preload() {
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
   safeLoadImage('./assets/comicfairy.jpg', tempI);
-  consequences[tempI] = [11, 12];
+  consequences[tempI] = [12, 13];
 
   // page 9
   // (1 → 13)
@@ -202,7 +202,7 @@ function preload() {
   choicesTexts[tempI] =
     'You got all your ingredients, time to go home, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/lighthouse_01.jpg', tempI);
-  consequences[tempI] = [13];
+  consequences[tempI] = [14];
 
   // page 10
   // (1 → 5)
@@ -240,7 +240,7 @@ function preload() {
     "'You got all your materials and started to walk back home but suddenly you saw a big ugly toad standing in front and said thank you for helping and got all those ingredients so i can make a magic bond and the world will be mine.'";
   choicesTexts[tempI] =
     'Fight, press [1];\nif not, press [2];\nTo go back, press [b]';
-  consequences[tempI] = [14,15];
+  consequences[tempI] = [15,16];
 
   // page 14
   // (1 → 16).
@@ -249,7 +249,7 @@ function preload() {
     "'You now beat up with the toad, you not only need to save your sister but also the world. YOU WON!!!!'";
   choicesTexts[tempI] =
     'Go home, press [1];\nTo go back, press [b]';
-  consequences[tempI] = [16];
+  consequences[tempI] = [17];
 
   // page 15
   // (1 → 13)
@@ -258,7 +258,7 @@ function preload() {
     "'You got killed and the toad got the ingredients and made the magic bond. The world is doomed. your sister became a tree and died.";
   choicesTexts[tempI] =
     'start over, press [1];\nTo go back, press [b]';
-  consequences[tempI] = [13];
+  consequences[tempI] = [14];
 
   // page 16
   // (1 → 17)
@@ -268,7 +268,7 @@ function preload() {
   choicesTexts[tempI] =
     'we win , press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/lighthouse_02.jpg', tempI);
-  consequences[tempI] = [17];
+  consequences[tempI] = [18];
 
   // page 17
   // (1 → 1)
