@@ -668,13 +668,27 @@ function keyPressed() {
     consequencesIndex >= 0 &&
     consequencesIndex < consequencesCurrentPage.length
   ) {
-    previousPageIndex = currentPageIndex;
-    currentPageIndex = consequencesCurrentPage[consequencesIndex];
-    if (currentPageIndex === cookingPageIndex) {
-      setupCookingPot();
-    }
-    bookOpened = false;
-    playSceneAudio(currentPageIndex);
+   previousPageIndex = currentPageIndex;
+currentPageIndex = consequencesCurrentPage[consequencesIndex];
+
+if (currentPageIndex === cookingPageIndex) {
+  setupCookingPot();
+}
+
+bookOpened = false;
+
+// Handle waveform music on page 8
+if (currentPageIndex === 8) {
+  if (song && !song.isPlaying()) {
+    song.play();
+  }
+} else {
+  if (song && song.isPlaying()) {
+    song.stop();
+  }
+
+  playSceneAudio(currentPageIndex);
+}
   }
 }
 
