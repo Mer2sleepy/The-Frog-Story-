@@ -4,7 +4,7 @@
 // arrays (aka "model")
 
 //testing agaain in the thingy!
-// all the code for the book and the cooking pot are found from google and google gemini, used to get the code and helped put in the main code. 
+// Christina: all the code for the book and the cooking pot are found from google and google gemini, used to get the code and helped put in the main code. 
 
 
 
@@ -172,8 +172,6 @@ function preload() {
   // page 8
   // (1 → 11), or (2 → 12)
   tempI = 8;
-  pageTexts[tempI] =
-    'Now you arrived at the fairy tree house and want to get some fairy dust so you and the fiary had a conversation.';
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
   safeLoadImage('./assets/comicfairy.jpg', tempI);
@@ -304,7 +302,7 @@ function displayCurrentPage() {
 
 // Draw the story with a window-scaled font, then choices at a fixed size of 20,
 // and finally the current page index near the bottom as a navigation reference.
-  fill(255);
+  fill(225);
   textAlign(LEFT, TOP);
   textSize(constrain(width / 35, 18, 34));
   text(
@@ -683,7 +681,7 @@ function displayCurrentPage() {
     pop();
   }
 
-  fill(255);
+  fill(235, 80, 75);
   textAlign(LEFT, TOP);
   textSize(currentPageIndex === cookingPageIndex ? constrain(width / 42, 18, 26) : constrain(width / 35, 18, 34));
   text(
@@ -702,6 +700,8 @@ function displayCurrentPage() {
     contentWidth,
     choicesTextHeight
   );
+
+  
 
   text(currentPageIndex, pageNumX, pageNumY);
 
