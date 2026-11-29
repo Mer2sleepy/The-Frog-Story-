@@ -121,7 +121,7 @@ function preload() {
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
     'find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]';
-  safeLoadImage('./assets/frog.1.jpg', tempI);
+  safeLoadImage('./assets/sister.gif', tempI);
   consequences[tempI] = [3, 4];
 
 
@@ -577,18 +577,21 @@ function displayCurrentPage() {
     const line = extendedString[index];
     currentCharacter = min(currentCharacter + 0.5, line.length);
 
-    image(pageForegroundImages[1], width / 2, height - 100, 400, 100);
-    fill(45, 35, 25);
+    //the actual box itself
+
+    image(pageForegroundImages[1], width / 2, height - 125, 1000, 200);
+
+    //color of the dialogue text
+    fill(165, 42, 42);
     textAlign(LEFT, TOP);
-    
-    textSize(15);
+   
+    //size of the dialogue text specifically... 
+
+    textSize(30);
     text(
       line.substring(0, floor(currentCharacter)),
-      width / 2 - 150,
-      height - 125,
-      300,
-      75
-    );
+      width / 2 - 400,
+      height - 160, 500, 500);
   }
 
   if (spritePages.includes(currentPageIndex)) {

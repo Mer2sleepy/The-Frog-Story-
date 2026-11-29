@@ -63,7 +63,7 @@ export function makeBattle(p) {
       spriteRef: null,
     },
     npcPokemon: makePokemon(
-      "VENUSAUR",
+      "tis",
       //top is starting position 
       600,
       310,
@@ -164,9 +164,9 @@ export function makeBattle(p) {
     },
 
     load() {
-      this.battleBackgroundImage = p.loadImage("assets/fighting pictures/battle-background.png");
+      this.battleBackgroundImage = p.loadImage("assets/fighting pictures/grass.gif");
       this.npc.spriteRef = p.loadImage("assets/fighting pictures/sleeping3.gif");
-      this.npcPokemon.spriteRef = p.loadImage("assets/fighting pictures/VENUSAUR.png");
+      this.npcPokemon.spriteRef = p.loadImage("assets/man.png");
       this.playerPokemon.spriteRef = p.loadImage("assets/fighting pictures/BLASTOISE.png");
       this.playerPokemon.dataBox.spriteRef = p.loadImage(
         "assets/fighting pictures/databox_thin.png"
@@ -178,7 +178,7 @@ export function makeBattle(p) {
     },
     setup() {
       this.dialogBox.displayText(
-        "Mark the gentleman wants to battle !",
+        "You hit the mantis for some reason?? !",
         async () => {
           await new Promise((resolve) => setTimeout(resolve, 2000));
           this.currentState = states.introNpc;
