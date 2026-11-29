@@ -296,15 +296,37 @@ function preload() {
   safeLoadImage('./assets/stars_01.jpg', tempI);
    consequences[tempI] = [1];
 
-  // Load waveform audio
- // song = loadSound('./assets/audio/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3');
-// Load Catch It Jay mini-game images
-  jayImg = loadImage('./assets/FrogJumpingGIFbyPlayKids-ezgif.com-remove-background.gif');
-  mpcImg = loadImage('./assets/images.png');
-  logoImg = loadImage('./assets/349a68cde6bef2b0a1f066a6fd42531b.jpg');
-  electribeImg = loadImage('./assets/764601ba612ba68fbeb6aaac80a7f453.jpg');
-  mpcOneImg = loadImage('./assets/8b0ea9931e94a13d860f3373c0918adc.jpg');
-  catchBg = loadImage('./assets/mountain_PNG16.png');
+// Load Catch It Jay mini-game images safely (won't freeze Loading... if missing)
+  jayImg = loadImage(
+    './assets/FrogJumpingGIFbyPlayKids-ezgif.com-remove-background.gif',
+    () => {},
+    () => console.warn('Missing jayImg')
+  );
+  mpcImg = loadImage(
+    './assets/images.png',
+    () => {},
+    () => console.warn('Missing mpcImg')
+  );
+  logoImg = loadImage(
+    './assets/349a68cde6bef2b0a1f066a6fd42531b.jpg',
+    () => {},
+    () => console.warn('Missing logoImg')
+  );
+  electribeImg = loadImage(
+    './assets/764601ba612ba68fbeb6aaac80a7f453.jpg',
+    () => {},
+    () => console.warn('Missing electribeImg')
+  );
+  mpcOneImg = loadImage(
+    './assets/8b0ea9931e94a13d860f3373c0918adc.jpg',
+    () => {},
+    () => console.warn('Missing mpcOneImg')
+  );
+  catchBg = loadImage(
+    './assets/mountain_PNG16.png',
+    () => {},
+    () => console.warn('Missing catchBg')
+  );
 
   // Load Catch It Jay mini-game audio
   catchMusicStart = createAudio('./assets/audio/dirty diana but i added a guitar solo — clip 2_59–3_14.mp3');
