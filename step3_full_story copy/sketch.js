@@ -386,7 +386,7 @@ img.filter(BLUR, 1);
 
   // Create the Page 16 ingredients once the canvas has a size.
   setupCookingPot();
-
+setupCatchGame();
 
 
   // build audio objects
