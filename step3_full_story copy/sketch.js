@@ -223,7 +223,7 @@ function preload() {
     'You asked the fairy again but the fairy refused and fairy killed you and you DIED!!!!';
   choicesTexts[tempI] =
     'game over, start over, press [1];\nTo go back, press [b]';
-  safeLoadImage('./assets/kites_03.jpg', tempI);
+  safeLoadImage('./assets/pepo21.gif', tempI);
   consequences[tempI] = [8];
 
   // page 12
