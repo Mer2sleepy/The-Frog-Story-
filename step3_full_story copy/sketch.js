@@ -644,30 +644,12 @@ function keyPressed() {
     setupCookingPot();
     return;
   }
-
-  // Go back to the previous page
- // Go back to the previous page
+// Go back to the previous page
 if (key === 'b' || key === 'B') {
   currentPageIndex = previousPageIndex;
   bookOpened = false;
-
-  // Handle waveform music on page 8
-  if (currentPageIndex === 8) {
-    if (song && !song.isPlaying()) {
-      song.play();
-    }
-  } else {
-    if (song && song.isPlaying()) {
-      song.stop();
-    }
-
-    playSceneAudio(currentPageIndex);
-  }
-
+  playSceneAudio(currentPageIndex);
   return;
-}
-
-
   }
 
   let consequencesCurrentPage = consequences[currentPageIndex];
@@ -683,27 +665,13 @@ if (key === 'b' || key === 'B') {
     consequencesIndex >= 0 &&
     consequencesIndex < consequencesCurrentPage.length
   ) {
-   previousPageIndex = currentPageIndex;
-currentPageIndex = consequencesCurrentPage[consequencesIndex];
-
-if (currentPageIndex === cookingPageIndex) {
-  setupCookingPot();
-}
-
-bookOpened = false;
-
-// Handle waveform music on page 8
-if (currentPageIndex === 8) {
-  if (song && !song.isPlaying()) {
-    song.play();
-  }
-} else {
-  if (song && song.isPlaying()) {
-    song.stop();
-  }
-
-  playSceneAudio(currentPageIndex);
-}
+    previousPageIndex = currentPageIndex;
+    currentPageIndex = consequencesCurrentPage[consequencesIndex];
+    if (currentPageIndex === cookingPageIndex) {
+      setupCookingPot();
+    }
+    bookOpened = false;
+    playSceneAudio(currentPageIndex);
   }
 }
 
