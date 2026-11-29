@@ -144,7 +144,7 @@ function preload() {
     'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
   choicesTexts[tempI] =
     "Start your adventure, press [1];\nscared and went back home, press [2];\nTo go back, press [b]";
-  safeLoadImage('./assets/kites_01.jpg', tempI);
+  safeLoadImage('./assets/attic.jpg', tempI);
   consequences[tempI] = [5,6];
 
   // page 5
