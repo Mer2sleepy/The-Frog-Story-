@@ -1016,7 +1016,7 @@ function cookingMousePressed() {
     // We Win! [1] button -> advances to Page 17
     if (mouseX > pot.x + 15 && mouseX < pot.x + 150 && mouseY > pot.y + 95 && mouseY < pot.y + 129) {
       previousPageIndex = currentPageIndex;
-      currentPageIndex = 17;
+      currentPageIndex = 18;
       playSceneAudio(currentPageIndex);
       return;
     }
