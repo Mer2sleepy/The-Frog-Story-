@@ -12,6 +12,11 @@ let pageTexts = []; // array of texts
 let choicesTexts = []; // array of texts
 let pageImages = []; // array of images
 let consequences = []; // array of lists (aka as arrays)
+// Waveform variables
+let song;
+let fft;
+let particles = [];
+let img;
 
 // declare global var
 // to represent current page number (aka "state")
