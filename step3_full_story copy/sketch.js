@@ -253,6 +253,7 @@ function preload() {
     "'You started to beat up the fairy and you win and got the fairy dust. '";
   choicesTexts[tempI] =
     'going to the other paths, press [1];\nTo go back, press [b]';
+  safeLoadImage('./assets/ output-onlinegiftools (1).gif', tempI);
   consequences[tempI] = [5];
 
   // page 14
