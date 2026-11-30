@@ -4,7 +4,8 @@
 // arrays (aka "model")
 
 //testing agaain in the thingy!
-// Christina: all the code for the book and the cooking pot are found from google and google gemini, used to get the code and helped put in the main code. 
+// Christina: all the code for the book and the cooking pot are found from google and google gemini, used to get the code and helped put in the main code.
+// line 465-468 also helped from google  
 
 
 
@@ -386,7 +387,7 @@ function setup() {
   background(0);
   // Initialize the waveform audio analyzer
 fft = new p5.FFT(0.8, 512);
-song = loadSound('./assets/audio/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3', () => fft.setInput(song), () => console.warn('Song not found'));
+song = loadSound('.//assets/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3, () => fft.setInput(song), () => console.warn('Song not found'));
 // Blur the waveform background image
 img.filter(BLUR, 1);
 
