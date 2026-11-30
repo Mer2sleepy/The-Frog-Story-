@@ -37,6 +37,7 @@ const spriteSize = 80;
 
 let pageForegroundImages = [];
 
+
 //=========Code for dialogue on page 2===========
 
 
@@ -122,7 +123,7 @@ function preload() {
   pageTexts[tempI] =
     'You are a baker living in the deep woods, and you just finished work; its time for you to come home! ';
   choicesTexts[tempI] =
-    'If so, press [1];\nTo go back, press [b]';
+    'To Continue, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/sleep.jpg', tempI);
   consequences[tempI] = [2];
   loadImage(
@@ -158,10 +159,10 @@ function preload() {
   // choose Attic (1 → 5), or continue (2 → 6).
   tempI = 4;
   pageTexts[tempI] =
-    'You went to the Attic, climbing up and saw a glowing book you open it and it give you a cake recipe where you can save your sister.';
+    'You went to the Attic and saw a glowing book. You opened it, and it gives you a cake recipe that can save your sister.';
   choicesTexts[tempI] =
     "Start your adventure, press [1];\nscared and went back home, press [2];\nTo go back, press [b]";
-  safeLoadImage('./assets/attic.jpg', tempI);
+  safeLoadImage('./assets/attick.png', tempI);
   consequences[tempI] = [5,6];
 
   // page 5
@@ -360,7 +361,7 @@ const pageAudioSrc = {
   1: './assets/audio/Forest.mp3',
   2: './assets/audio/ Help Me.mp3',
   3: './assets/audio/p3_constellations_prompt.mp3',
-  4: './assets/audio/p4_kites_sleeping.mp3',
+  4: './assets/audio/attic.mp3',
   5: './assets/audio/p5_seldom_dream.mp3',
   6: './assets/audio/p6_dreaming.mp3',
   7: './assets/audio/MantisSle.mp3',
@@ -832,7 +833,7 @@ function drawOpenBook() {
   textSize(20);
   textAlign(CENTER, TOP);
   text(
-    'TO MAKE MAGICAL CAKE GET:\n\n1. Mantis arm\n2. Fairy dust\n3. Lightning\n\n* WARNING:WILL MAKE MAGICAL ATOMIC BOND WHEN DONE WRONG!!! ',
+    'TO MAKE A CAKE THAT CAN CURE ALL; GET:\n\n1. Mantis arm\n2. Fairy dust\n3. Lightning\n\n* WARNING:WILL MAKE MAGICAL ATOMIC BOM WHEN DONE WRONG!!! ',
     width / 2 + 20,
     height / 2 - 180,
     290,
