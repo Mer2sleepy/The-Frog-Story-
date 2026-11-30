@@ -46,10 +46,10 @@ const extendedString = [
   'y/n: holy moly bro, what happened???',
   'Sister: I got bitten by a tree snake',
   'y/n: uh oh',
-  '*You remember something...you remember that tree snake bites turn the victim into a tree...*',
+  '*You remember something...you remember that tree snake bites can turn the victim into a tree...*',
   'y/n: so what happened to the snake?',
-  'Sister:"threw it off a cliff, but i still got bit :(', 
-  'System:So what do you do? Get a doctor? Or Go to the Attic to find a cure??',
+  'Sister:"threw it off a cliff, but i still got bit :("', 
+  'System: So what do you do? Get a doctor? Or Go to the Attic to find a cure??',
   'Press [1] for finding a doctor, Press [2] for looking in the attic for Medicine',
 
 ];
@@ -656,7 +656,7 @@ function displayCurrentPage() {
     text(
       line.substring(0, floor(currentCharacter)),
       width / 2 - 400,
-      height - 160, 500, 500);
+      height - 160, 700, 500);
   }
 
   if (spritePages.includes(currentPageIndex)) {
