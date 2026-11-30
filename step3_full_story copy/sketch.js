@@ -172,7 +172,7 @@ function preload() {
     'You walk up to the mountain and found three path ways, you are thinking which way to go';
   choicesTexts[tempI] =
     "walk left, press [1];\n walk middle, press [2];\nwalk right, press [3];To go back, press [b]";
-  safeLoadImage('./assets/kite_02.jpg', tempI);
+  safeLoadImage('./assets/output-onlinegiftools.gif', tempI);
   consequences[tempI] = [7, 8, 10];
 
   // page 6
