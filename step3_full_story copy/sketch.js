@@ -387,7 +387,7 @@ function setup() {
   background(0);
   // Initialize the waveform audio analyzer
 fft = new p5.FFT(0.8, 512);
-song = loadSound('.//assets/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3, () => fft.setInput(song), () => console.warn('Song not found'));
+song = loadSound('./assets/whimsical-morning-cinematic-string-cue-ra-music-1-1-00-10.mp3', () => fft.setInput(song), () => console.warn('Song not found'));
 // Blur the waveform background image
 img.filter(BLUR, 1);
 
