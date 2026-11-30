@@ -140,8 +140,7 @@ function preload() {
   pageTexts[tempI] =
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
-    '';
-  safeLoadImage('./assets/Untitled956.MOV', tempI);
+  safeLoadImage('./assets/Untitled956.gif', tempI);
   consequences[tempI] = [3, 4];
 
 
