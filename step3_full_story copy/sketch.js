@@ -262,6 +262,7 @@ function preload() {
     'You got all your materials and started to walk back home, but suddenly you saw a big ugly toad standing in front of you. Turns out he has that same exact recipe book as you-  "thank you for helping me get all of those ingredients," He said, "Now, i can make a magical bom, and the world will be mine!!!!!';
   choicesTexts[tempI] =
     'Fight, press [1];\n be a wimp, press [2];\nTo go back, press [b]';
+    safeLoadImage('./assets/TO.gif', tempI);
   consequences[tempI] = [15,16];
 
   // page 15
@@ -368,7 +369,7 @@ const pageAudioSrc = {
   8: './assets/audio/p8_indigo_ribbons.mp3',
   9: './assets/audio/p9_silver_seams.mp3',
   10: './assets/audio/dirty diana but i added a guitar solo — clip 2_59–3_14.mp3',
-  11: './assets/audio/p11_caged_stars.mp3',
+  11: './assets/audio/124. Flouring With You.mp3',
   12: './assets/audio/p12_analyze.mp3',
   13: './assets/audio/p13_teasing.mp3',
   14: './assets/audio/p14_since_when.mp3',
