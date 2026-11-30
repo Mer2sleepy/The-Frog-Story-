@@ -67,14 +67,12 @@ let dishDescription = "";
 let bubbleTimer = 0;
 
 // CATCH IT JAY MINI-GAME VARIABLES (Page 10)
-let catchGamePageIndex = 10; // <-- Change this number to whichever page you want!
-let jayImg, mpcImg, logoImg, electribeImg, mpcOneImg, catchBg;
-let catchMusicStart, catchHitSound, catchDropSound, catchE2Sound, catchSnareSound;
-let fallingObjects = new Set();
-let goodObjects = [];
-let catchPoints = 0;
-let jay;
+let catchGamePageIndex = 10;
 let catchGameActive = false;
+let jay, jayImg, mpcImg, logoImg, electribeImg, mpcOneImg, catchBg;
+let catchMusicStart, catchHitSound, catchDropSound, catchE2Sound, catchSnareSound;
+let fallingObjects, goodObjects;
+let catchPoints = 0; 
 
 // Loads images safely so missing files never freeze the screen on "Loading..."
 function safeLoadImage(path, index) {
@@ -489,7 +487,12 @@ function draw() {
 
   }
 
-  
+  if (currentPageIndex === catchGamePageIndex) {
+    drawCatchGame();
+  } else if (catchGameActive) {
+    if (catchMusicStart) catchMusicStart.stop();
+    catchGameActive = false;
+  }
 }
 
 // =====================================
