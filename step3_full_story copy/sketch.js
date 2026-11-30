@@ -283,7 +283,7 @@ function preload() {
     "'You got killed and the toad got the ingredients and made the magic bond. The world is doomed. your sister became a tree and died.";
   choicesTexts[tempI] =
     'start over, press [1];\nTo go back, press [b]';
-      safeLoadImage('./assets/ATTACK.gif', tempI);
+      safeLoadImage('./assets/pablo-gomez-claveras-toma-500base-chumbala.gif', tempI);
   consequences[tempI] = [14];
 
   // page 17
