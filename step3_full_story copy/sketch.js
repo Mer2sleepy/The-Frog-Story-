@@ -259,16 +259,16 @@ function preload() {
   // (1 → 14), or (2 → 15).
   tempI = 14;
   pageTexts[tempI] =
-    "'You got all your materials and started to walk back home but suddenly you saw a big ugly toad standing in front and said thank you for helping and got all those ingredients so i can make a magic bond and the world will be mine.'";
+    'You got all your materials and started to walk back home, but suddenly you saw a big ugly toad standing in front of you. Turns out he has that same exact recipe book as you-  "thank you for helping me get all of those ingredients," He said, "Now, i can make a magical bom, and the world will be mine!!!!!';
   choicesTexts[tempI] =
-    'Fight, press [1];\nif not, press [2];\nTo go back, press [b]';
+    'Fight, press [1];\n be a wimp, press [2];\nTo go back, press [b]';
   consequences[tempI] = [15,16];
 
   // page 15
   // (1 → 16).
   tempI = 15;
   pageTexts[tempI] =
-    'You decided you didnt have time to take out your baker weapons, so ran straight towards the guy and kicked him. AND IT WORKED';
+    'You decided that you didnt have time to take out your weapons, so you ran straight towards the guy and kicked him. HE DIED.';
   choicesTexts[tempI] =
     'Go home, press [1];\nTo go back, press [b]';
     safeLoadImage('./assets/ATTACK.gif', tempI);
