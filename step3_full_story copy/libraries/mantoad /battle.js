@@ -167,7 +167,7 @@ export function makeBattle(p) {
       this.battleBackgroundImage = p.loadImage("assets/fighting pictures/grass.gif");
       this.npc.spriteRef = p.loadImage("assets/fighting pictures/sleeping3.gif");
       this.npcPokemon.spriteRef = p.loadImage("assets/man.png");
-      this.playerPokemon.spriteRef = p.loadImage("assets/fighting pictures/BLASTOISE.png");
+      this.playerPokemon.spriteRef = p.loadImage("assets/fighting pictures/FORGFI.png");
       this.playerPokemon.dataBox.spriteRef = p.loadImage(
         "assets/fighting pictures/databox_thin.png"
       );
@@ -190,7 +190,7 @@ export function makeBattle(p) {
               await new Promise((resolve) => setTimeout(resolve, 1000));
               this.dialogBox.clearText();
               this.dialogBox.displayText(
-                `FIGHTTT ${this.playerPokemon.name} !`,
+                ` ${this.playerPokemon.name} `,
                 async () => {
                   this.currentState = states.introPlayerPokemon;
                   await new Promise((resolve) => setTimeout(resolve, 1000));
