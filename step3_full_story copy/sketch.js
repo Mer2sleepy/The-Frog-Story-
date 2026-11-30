@@ -111,7 +111,7 @@ function preload() {
   let tempI = 0;
   pageTexts[tempI] = 'THE FROG STORY!!!' ;
   choicesTexts[tempI] = 'To begin, press 1';
-  safeLoadImage('./assets/sleep.jpg', tempI);
+  safeLoadImage('./assets/Untitled954_20261129234301.PNG', tempI);
   consequences[tempI] = [1];
 
 
@@ -141,7 +141,7 @@ function preload() {
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
     '';
-  safeLoadImage('./assets/sister.gif', tempI);
+  safeLoadImage('./assets/', tempI);
   consequences[tempI] = [3, 4];
 
 
