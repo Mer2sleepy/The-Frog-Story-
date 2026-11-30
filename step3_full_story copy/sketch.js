@@ -31,7 +31,7 @@ let step1 = 0;
 let x1, y1;
 let speed = 2; 
 let frameDelay = 6;
-const spritePages = [1];
+const spritePages = [1, 4, 5, 7];
 const spriteSize = 80;
 
 
