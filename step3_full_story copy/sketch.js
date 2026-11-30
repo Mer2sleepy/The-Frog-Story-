@@ -43,9 +43,15 @@ let pageForegroundImages = [];
 let currentPageIndex = 0;
 const extendedString = [
   'Sister: Hi y/n, *cough* *cough*',
-  'Frog: holy moly bro, what happened???',
-  'Sister: I got bitten by a snake',
-  'Frog: uh oh',
+  'y/n: holy moly bro, what happened???',
+  'Sister: I got bitten by a tree snake',
+  'y/n: uh oh',
+  '*You remember something...you remember that tree snake bites turn the victim into a tree...*',
+  'y/n: so what happened to the snake?',
+  'Sister:"threw it off a cliff, but i still got bit :(', 
+  'System:So what do you do? Get a doctor? Or Go to the Attic to find a cure??',
+  'Press [1] for finding a doctor, Press [2] for looking in the attic for Medicine',
+
 ];
 let index = 0;
 let currentCharacter = 0;
@@ -135,7 +141,7 @@ function preload() {
   pageTexts[tempI] =
     'You arrived home and suddenly ran into your sister, who is in bed and hurt;you and the sister have a talk about what happened.';
   choicesTexts[tempI] =
-    'find a doctor, press [1];\ngo to Attic, press [2];\nTo go back, press [b]';
+    '';
   safeLoadImage('./assets/sister.gif', tempI);
   consequences[tempI] = [3, 4];
 
@@ -225,7 +231,7 @@ function preload() {
   // (1 → 5)
   tempI = 11;
   pageTexts[tempI] =
-    'CONGRATULATIONS, ITEM ACQUIRED!!';
+    '';
   choicesTexts[tempI] =
     'going to other paths, press [1]';
   safeLoadImage('./assets/mantis.jpg', tempI);
