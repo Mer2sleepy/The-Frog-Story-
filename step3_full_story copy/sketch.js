@@ -660,7 +660,7 @@ function displayCurrentPage() {
     text(
       line.substring(0, floor(currentCharacter)),
       width / 2 - 400,
-      height - 160, 700, 500);
+      height - 160, 600, 500);
   }
 
   if (spritePages.includes(currentPageIndex)) {
