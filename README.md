@@ -24,4 +24,8 @@ https://editor.p5js.org/AyshaSalma/sketches/iqlvalQCS
 Audio: 
 Omori Soundtrack
 
+Abigail; 
+tweaked the lightning code which was created by:Catch it Jay! by jay808 (Found on P5.js)
+Used gemini and claude to help troubleshoot because adding the lightning code was very hard. 
+Waveform was changed slightly by taking code given in class. 
 
