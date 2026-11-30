@@ -48,7 +48,7 @@ const extendedString = [
   'y/n: uh oh',
   '*You remember something...you remember that tree snake bites can turn the victim into a tree...*',
   'y/n: so what happened to the snake?',
-  'Sister:"threw it off a cliff, but i still got bit :("', 
+  'Sister: threw it off a cliff, but i still got bit :(', 
   'System: So what do you do? Get a doctor? Or Go to the Attic to find a cure??',
   'Press [1] for finding a doctor, Press [2] for looking in the attic for Medicine',
 
@@ -120,7 +120,7 @@ function preload() {
   // Choose go back home (1 → 2)
   tempI = 1;
   pageTexts[tempI] =
-    'The story begins with the frog baker living in deep wood is walking back from after work. ';
+    'You are a baker living in the deep woods, and you just finished work; its time for you to come home! ';
   choicesTexts[tempI] =
     'If so, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/sleep.jpg', tempI);
@@ -148,7 +148,7 @@ function preload() {
   // Choose constellations (1 → 2)
   tempI = 3;
   pageTexts[tempI] =
-    'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!!!!?';
+    'You went out to find a doctor. 10 days later you came back with no doctor with you... Your sister became a TREE FOREVER!';
   choicesTexts[tempI] =
     'Start over, press [1];\nTo go back, press [b]';
   safeLoadImage('./assets/1278342_gallowjolt_graveyard-sp00k-animated-loop.gif', tempI);
@@ -189,7 +189,7 @@ function preload() {
   // (1 → 10)
   tempI = 7;
   pageTexts[tempI] =
-    'You walk in and saw a big mantis who is sleeping and you need to get the mantis arm for the cake recipe, so you need to fight the mantis to get the arm';
+    'Oh look, a mantis, just what you need for the ingredients';
   choicesTexts[tempI] =
     "fight, press [1];\nTo go back, press [b]";
     safeLoadImage('./assets/sleepman.gif', tempI);
@@ -209,7 +209,7 @@ function preload() {
   // (1 → 11), or (2 → 12)
   tempI = 9;
   pageTexts[tempI] = 
-    'Your fairy text here';
+    '';
   choicesTexts[tempI] =
     'Ask again, press [1];\nBeat up Fairy, press [2];\nTo go back, press [b]';
   safeLoadImage('./assets/comicfairy.jpg', tempI);
@@ -267,9 +267,10 @@ function preload() {
   // (1 → 16).
   tempI = 15;
   pageTexts[tempI] =
-    "'You now beat up with the toad, you not only need to save your sister but also the world. YOU WON!!!!'";
+    'You decided you didnt have time to take out your baker weapons, so ran straight towards the guy and kicked him. AND IT WORKED';
   choicesTexts[tempI] =
     'Go home, press [1];\nTo go back, press [b]';
+    safeLoadImage('./assets/ATTACK.gif', tempI);
   consequences[tempI] = [17];
 
   // page 16
