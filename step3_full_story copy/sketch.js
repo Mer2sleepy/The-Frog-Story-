@@ -1307,4 +1307,151 @@ class Particle {
     ellipse(this.pos.x, this.pos.y, this.w);
   }
 }
+// =====================================
+// CATCH IT JAY MINI-GAME
+// =====================================
+function setupCatchGame() {
+  fallingObjects = new Set();
+  goodObjects = [mpcImg, electribeImg, mpcOneImg];
+  catchPoints = 0;
+  jay = new Jay();
+}
 
+function catchGameMousePressed() {
+  if (mouseX > 0 && mouseX < width && mouseY > 0 && mouseY < height) {
+    if (!catchGameActive) {
+      catchGameActive = true;
+      if (catchMusicStart) catchMusicStart.loop();
+    }
+    let fs = fullscreen();
+    fullscreen(!fs);
+  }
+}
+
+function drawCatchGame() {
+  if (!jay) setupCatchGame();
+
+  push();
+  imageMode(CENTER);
+
+  // Draw mini-game background without breaking story layout
+  if (catchBg && catchBg.width > 0) {
+    image(catchBg, width / 2, height / 2, width, height);
+  }
+
+  // Spawn falling objects
+  if (fallingObjects.size < 100 && random() < 0.04) {
+    let i = random(goodObjects);
+    if (i && i.width > 0) {
+      fallingObjects.add(new FallingObject(random(0, width), 0, i));
+      if (catchDropSound) catchDropSound.play();
+    }
+    if (random() < 0.2 && logoImg && logoImg.width > 0) {
+      fallingObjects.add(new FallingObject(random(0, width), 0, logoImg));
+    }
+  }
+
+  // Update and draw falling objects
+  fallingObjects.forEach((o) => {
+    o.update();
+    o.show();
+
+    if (o.hits(jay)) {
+      fallingObjects.delete(o);
+
+      // Flash overlay without wiping canvas state
+      noStroke();
+      fill(constrain(catchPoints, 0, 255), 15, 63, 140);
+      rectMode(CORNER);
+      rect(0, 0, width, height);
+
+      if (catchHitSound) catchHitSound.play();
+      if (catchSnareSound) catchSnareSound.play();
+
+      catchPoints += o.score;
+    } else if (o.y > height + 100) {
+      // Clean up off-screen objects so the game stays fast
+      fallingObjects.delete(o);
+    }
+  });
+
+  jay.update();
+  jay.show();
+
+  // Draw score & story navigation reminder on top so text stays readable
+  fill(0, 160);
+  noStroke();
+  rectMode(CORNER);
+  rect(20, 20, 420, 85, 10);
+
+  fill("white");
+  textAlign(LEFT, TOP);
+  textSize(28);
+  text("Score: " + catchPoints, 35, 30);
+  textSize(15);
+  text("Click screen to play music/fullscreen • Press [1] to continue story", 35, 68);
+
+  pop();
+}
+
+class FallingObject {
+  constructor(x, y, img) {
+    this.x = x;
+    this.y = y;
+    this.v = 3;
+    this.img = img;
+    this.score = 5;
+
+    if (this.img == mpcOneImg) {
+      this.w = 80;
+    } else if (this.img == electribeImg) {
+      this.w = 110;
+      if (catchE2Sound) catchE2Sound.play();
+    } else if (this.img == mpcImg) {
+      this.w = 110;
+    } else {
+      this.w = 130;
+      this.score = -10;
+    }
+
+    let aspectRatio = this.img && this.img.height > 0 ? this.img.width / this.img.height : 1;
+    this.h = this.w / aspectRatio;
+  }
+
+  update() {
+    this.y += this.v;
+  }
+
+  show() {
+    if (this.img && this.img.width > 0) {
+      image(this.img, this.x, this.y, this.w, this.h);
+    }
+  }
+
+  hits(jay) {
+    return (
+      abs(this.x - jay.x) < (this.w + jay.w) / 2 &&
+      abs(this.y - jay.y) < (this.h + jay.h) / 2
+    );
+  }
+}
+
+class Jay {
+  constructor() {
+    this.h = 180;
+    this.w = 180;
+    this.x = width / 2;
+    this.y = height - this.h / 2 - 20;
+  }
+
+  update() {
+    this.y = height - this.h / 2 - 20;
+    this.x = constrain(mouseX, 33, width - 50);
+  }
+
+  show() {
+    if (jayImg && jayImg.width > 0) {
+      image(jayImg, this.x, this.y, this.w, this.h);
+    }
+  }
+}
