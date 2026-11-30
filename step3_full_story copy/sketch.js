@@ -73,14 +73,12 @@ let dishDescription = "";
 let bubbleTimer = 0;
 
 // CATCH IT JAY MINI-GAME VARIABLES (Page 10)
-let catchGamePageIndex = 10; // <-- Change this number to whichever page you want!
-let jayImg, mpcImg, logoImg, electribeImg, mpcOneImg, catchBg;
-let catchMusicStart, catchHitSound, catchDropSound, catchE2Sound, catchSnareSound;
-let fallingObjects = new Set();
-let goodObjects = [];
-let catchPoints = 0;
-let jay;
+let catchGamePageIndex = 10;
 let catchGameActive = false;
+let jay, jayImg, mpcImg, logoImg, electribeImg, mpcOneImg, catchBg;
+let catchMusicStart, catchHitSound, catchDropSound, catchE2Sound, catchSnareSound;
+let fallingObjects, goodObjects;
+let catchPoints = 0; 
 
 // Loads images safely so missing files never freeze the screen on "Loading..."
 function safeLoadImage(path, index) {
@@ -367,7 +365,7 @@ const pageAudioSrc = {
   7: './assets/audio/MantisSle.mp3',
   8: './assets/audio/p8_indigo_ribbons.mp3',
   9: './assets/audio/p9_silver_seams.mp3',
-  10: './assets/audio/p10_shared_dream.mp3',
+  10: './assets/audiodirty diana but i added a guitar solo — clip 2_59–3_14.mp3',
   11: './assets/audio/p11_caged_stars.mp3',
   12: './assets/audio/p12_analyze.mp3',
   13: './assets/audio/p13_teasing.mp3',
@@ -495,7 +493,12 @@ function draw() {
 
   }
 
-  
+  if (currentPageIndex === catchGamePageIndex) {
+    drawCatchGame();
+  } else if (catchGameActive) {
+    if (catchMusicStart) catchMusicStart.stop();
+    catchGameActive = false;
+  }
 }
 
 // =====================================
